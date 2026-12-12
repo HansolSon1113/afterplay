@@ -1,0 +1,30 @@
+[
+ {
+  "source": "claude",
+  "id": "T3-023",
+  "category": "other",
+  "reason": "label ambiguous (question vs bug)",
+  "text": "3장 시계탑 퍼즐... 정답 아시는 분 계신지요... 숫자는 맞게 넣은 것 같은데 계속 틀렸다고 나와서..."
+ },
+ {
+  "source": "claude",
+  "id": "T3-047",
+  "category": "bug_report",
+  "reason": "similar to training item (cos=0.930): 보스 잡고도 문 안 열리는데 뭐임? 다음 맵 못 가서 20분째 갇혀있음 ",
+  "text": "거미보스 잡앗는데 문이 안열려요 원래 그런건가요? 껏다켜도 똑같고 맵 다 돌아봐도 스위치 같은것도 업는데"
+ },
+ {
+  "source": "gpt",
+  "id": "T3-004",
+  "category": "praise",
+  "reason": "similar to training item (cos=0.927): 문 손잡이 돌아가는 소리만으로 긴장시키네; 귀신 안 보여줘도 무섭다.",
+  "text": "문 너머에서 발소리 멎는 순간이 진짜 소름 돋더군요. 귀신 얼굴 보여주는 것보다 훨씬 무서웠습니다."
+ },
+ {
+  "source": "gpt",
+  "id": "T3-009",
+  "category": "other",
+  "reason": "label ambiguous (question/complaint/request)",
+  "text": "벽콤 이후에 2타 늦게 넣는 이유가 뭐임"
+ }
+]

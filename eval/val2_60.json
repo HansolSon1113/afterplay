@@ -1,0 +1,482 @@
+[
+ {
+  "test_id": "VAL001",
+  "text": "초반 전투 너무 어려워서 멘붕임. 그래서 그런데 입문자 육성 루트 정리한 글 있어요?",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "육성",
+  "reason": "육성 공략 요청"
+ },
+ {
+  "test_id": "VAL002",
+  "text": "월말 정산 표가 보기 좋긴 한데 주간끼리 비교하는 그래프도 있으면 유용할 것 같아요.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "경영",
+  "reason": "기간별 매출 비교 요청"
+ },
+ {
+  "test_id": "VAL003",
+  "text": "조리법에 없는 재료로 뭘 대체할 수 있는지 알려주면 좋겠어요, 매번 시장 가기 번거로워서요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "요리",
+  "reason": "재료 대체 안내 제안"
+ },
+ {
+  "test_id": "VAL004",
+  "text": "적 AI는 괜찮은데 포탑 철거하고도 총알이 계속 나감. 자원은 분명 회수했거든요. 철거한 화력이 남아 있어서 판 깨지는 거 실화냐 ㅋㅋ",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "타워디펜스",
+  "reason": "판매한 포탑 잔존 공격"
+ },
+ {
+  "test_id": "VAL005",
+  "text": "수록곡 음원 별도 발매 예정 있나요? 게임 안 켜고 듣고 싶어서요.",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "음원 발매 일정 질문"
+ },
+ {
+  "test_id": "VAL006",
+  "text": "호스트 화면에선 연료가 충분하대요. 근데 접속한 사람 화면엔 0이라 기계가 안 켜짐. 같은 방인데 값이 다른 게 정상인가요?",
+  "expected_category": "bug_report",
+  "difficulty": "hard",
+  "genre": "시뮬레이션",
+  "reason": "협동 상태 동기화 문제"
+ },
+ {
+  "test_id": "VAL007",
+  "text": "타임어택에서 기록 제대로 비교하게 날씨 고정하는 옵션 넣어줘요, 비 왔다 맑았다 너무 제멋대로임.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "날씨 고정 옵션 요청"
+ },
+ {
+  "test_id": "VAL008",
+  "text": "폭풍우 소리 연출은 정말 좋아요. 근데 날씨 바뀌고 나면 낚싯대 던지는 키가 먹통이 됩니다. 장비 바꿔도 안 고쳐져요.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "낚시",
+  "reason": "이벤트 후 상호작용 오류"
+ },
+ {
+  "test_id": "VAL009",
+  "text": "제한시간 끝났는데 카운트가 -00:13까지 가고 라운드 종료가 안 됨 ㅋㅋ 좀 보내줘라",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "파티",
+  "reason": "타이머 표시 오류"
+ },
+ {
+  "test_id": "VAL010",
+  "text": "휠 연결해 보고 싶은데 지원하는 모델 목록 어디서 찾나요? 조작감 평가는 아직 못 했어요.",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "레이싱",
+  "reason": "호환 기기 정보 문의"
+ },
+ {
+  "test_id": "VAL011",
+  "text": "스테이지별 내 최고 기록이랑 이번 기록 나란히 보여주는 표 있었으면 좋겠다.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "플랫포머",
+  "reason": "기록 비교 기능 요청"
+ },
+ {
+  "test_id": "VAL012",
+  "text": "문 여는 퍼즐 재밌게 풀었는데 열쇠로 열어둔 문이 다시 잠겨 있어요. 다른 방 갔다 오기만 했는데요. 이미 열쇠는 사라졌는데 ㅅㅂ 이제 어쩌라고.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "공포",
+  "reason": "문 잠금 상태 초기화"
+ },
+ {
+  "test_id": "VAL013",
+  "text": "숨을 수 있는 안전지대를 메뉴에 따로 정리해주면 좋겠어요, 맨날 기억에 의존하게 되네요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "공포",
+  "reason": "안전구역 표시 요청"
+ },
+ {
+  "test_id": "VAL014",
+  "text": "처음엔 노트 다 놓치다가 몇 판 치니까 손이 알아서 움직이네, 단계 배치 잘했어요.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "난이도 설계 호평"
+ },
+ {
+  "test_id": "VAL015",
+  "text": "한정판 패키지 예약했는데 발송 일정 어디서 확인해요?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "전략",
+  "reason": "실물 상품 배송 문의"
+ },
+ {
+  "test_id": "VAL016",
+  "text": "창작 카드 공모전 마감 언제야? 참여해보려는데",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "덱빌딩",
+  "reason": "공모전 일정 문의"
+ },
+ {
+  "test_id": "VAL017",
+  "text": "적 클릭한 건지 아군 클릭한 건지 윤곽선이 너무 흐려요. 버그라기보단 가독성 문제 같음. 행동 확정 전에 대상 테두리만 좀 두껍게 해주세요.",
+  "expected_category": "feature_request",
+  "difficulty": "hard",
+  "genre": "턴제",
+  "reason": "타깃 확인 표시 개선"
+ },
+ {
+  "test_id": "VAL018",
+  "text": "전반전 경기 운영은 맘에 드는데 선수별 활동량 통계가 없네요. 경기가 끝나면 뛰어다닌 거리라도 보여주면 좋겠음.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "스포츠",
+  "reason": "세부 기록 표시 요청"
+ },
+ {
+  "test_id": "VAL019",
+  "text": "룰 설명이 초반엔 좀 불친절했음. 카드마다 예외 규칙이 쏟아지더라. 그래도 한 번 이해하니까 상대 패 읽는 맛이 진짜 좋다.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "카드",
+  "reason": "전략의 재미 호평"
+ },
+ {
+  "test_id": "VAL020",
+  "text": "출근길엔 시민들이 몰리고 밤엔 상가가 텅 비는 모습까지 보여서 도시가 진짜 살아있네요.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "도시건설",
+  "reason": "시민 행동 호평"
+ },
+ {
+  "test_id": "VAL021",
+  "text": "처음엔 그냥 숫자 올리는 겜인 줄 알았거든. 6시간 뒤에도 장사 계획 세우는 나 자신 발견함. 좀 무섭게 잘 만들었네.",
+  "expected_category": "praise",
+  "difficulty": "hard",
+  "genre": "경영",
+  "reason": "장기 운영 재미 호평"
+ },
+ {
+  "test_id": "VAL022",
+  "text": "불리한 선택지밖에 없어서 한참 짜증냈어요. 어느 쪽이든 누군가는 손해보더라고요. 나중에 결과 보고 나서야 그 불편함 자체가 게임 재미였단 걸 알았음.",
+  "expected_category": "praise",
+  "difficulty": "hard",
+  "genre": "전략",
+  "reason": "선택의 무게 호평"
+ },
+ {
+  "test_id": "VAL023",
+  "text": "초반 식량 모으기는 좀 빡빡해요. 대신 날씨가 변할 때 대처하는 재미가 확실해서 계속 하게 됩니다.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "생존",
+  "reason": "환경 체험 호평"
+ },
+ {
+  "test_id": "VAL024",
+  "text": "승리 모션 진짜 간지남 ㅋㅋ 근데 온라인 리매치 누르면 다음 화면 안 넘어가고 빙글빙글만 돌아요.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "격투",
+  "reason": "재대결 진입 오류"
+ },
+ {
+  "test_id": "VAL025",
+  "text": "몹 쏟아지는데 길 하나 막아서 버티다가 역전함, 이런 배치 싸움 맛있다 ㅋㅋ",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "타워디펜스",
+  "reason": "배치 전략 호평"
+ },
+ {
+  "test_id": "VAL026",
+  "text": "작은 물체들까지 중력 따라 굴러가는 게 은근히 힐링됨. 가만히 보고 있어도 재밌음.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "시뮬레이션",
+  "reason": "물리 상호작용 호평"
+ },
+ {
+  "test_id": "VAL027",
+  "text": "노트 모양 원형이나 사각형으로 바꾸게 해주면 좋겠어요, 보는 취향이 다르니까요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "노트 표시 스타일 추가"
+ },
+ {
+  "test_id": "VAL028",
+  "text": "카드 효과 조합은 진짜 개재밌어. 근데 이게 먹히는지 확인하려면 맨날 실전 뛰어야 하거든. 연습방 같은 실험 모드 하나만 넣어주라.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "덱빌딩",
+  "reason": "실험 모드 제안"
+ },
+ {
+  "test_id": "VAL029",
+  "text": "오염 구역이 지도에 아직 안 보이는데 탐험 레벨 몇부터 공개되는 건가요? 패치 이후 조건이 바뀌었나요?",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "생존",
+  "reason": "해금 조건 확인 문의"
+ },
+ {
+  "test_id": "VAL030",
+  "text": "멀티 미니게임은 신나는데 음성 채팅이 시끄러울 때가 있음. 한 버튼으로 특정 사람만 음소거하게 해줘요.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "파티",
+  "reason": "빠른 음소거 추가 요청"
+ },
+ {
+  "test_id": "VAL031",
+  "text": "등장인물 셋 진술이 미묘하게 달라서 끝까지 의심하게 만드는 거, 구성 좋다.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "서술 관점 활용 호평"
+ },
+ {
+  "test_id": "VAL032",
+  "text": "매칭 대기 길긴 하더라 ㅠ 그래도 둘이 박자 맞춰 문 열었을 때 성취감은 끝내줬음.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "협동",
+  "reason": "합동 플레이 호평"
+ },
+ {
+  "test_id": "VAL033",
+  "text": "노트 속도를 1.5로 바꾸면 판정선까지 같이 움직여서 같은 박자도 계속 미스 떠요.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "배속 변경 후 판정 밀림"
+ },
+ {
+  "test_id": "VAL034",
+  "text": "선수 교체 후 골키퍼로 커서 옮기면 버튼이 안 먹음. 패스도 못하고 그냥 서 있음;",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "스포츠",
+  "reason": "조작 불능 현상"
+ },
+ {
+  "test_id": "VAL035",
+  "text": "단서끼리 어떻게 연결했는지 실선으로 묶어서 볼 수 있는 추리 보드 추가해 주세요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "단서 연결 시각화 요청"
+ },
+ {
+  "test_id": "VAL036",
+  "text": "두 번째 루트 진입하면 주인공 음성만 아예 안 나와요. 환경설정은 건드리지 않았습니다.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "비주얼노벨",
+  "reason": "음성 재생 누락"
+ },
+ {
+  "test_id": "VAL037",
+  "text": "젖은 트랙에서 타이어 미끄러지는 감각이 진짜라 핸들 쥔 손에 힘 들어감.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "주행 물리 호평"
+ },
+ {
+  "test_id": "VAL038",
+  "text": "플레이테스트 끝나면 계정 데이터는 자동 삭제되나요?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "시뮬레이션",
+  "reason": "계정 데이터 정책 문의"
+ },
+ {
+  "test_id": "VAL039",
+  "text": "스토리 떡밥 올릴 때 스포일러 태그 필수인가요? 규정 알려주시면 감사해요.",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "공포",
+  "reason": "게시판 규정 문의"
+ },
+ {
+  "test_id": "VAL040",
+  "text": "치명타 붙은 힐을 아군한테 썼더니 체력이 깎임. 회복인데 왜 맞냐고 ㅅㅂ",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "턴제",
+  "reason": "회복 스킬 피해 발생"
+ },
+ {
+  "test_id": "VAL041",
+  "text": "한 번 바닥에 빠지는 오류 겪긴 했음. 근데 그거 빼면 기믹 전개가 완전 영리하더라. 다음 스테이지 궁금해서 못 끊었음.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "플랫포머",
+  "reason": "스테이지 구성 호평"
+ },
+ {
+  "test_id": "VAL042",
+  "text": "컨베이어 두 줄 합치면 왼쪽 분배기만 거꾸로 돌아감. 분해해서 다시 지어도 똑같음.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "자동화",
+  "reason": "분배기 작동 오류"
+ },
+ {
+  "test_id": "VAL043",
+  "text": "전투에서 소멸 처리한 카드가 다음 드로우에 다시 잡히는데요? 효과 설명이랑 달라요.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "카드",
+  "reason": "소멸 카드 재등장"
+ },
+ {
+  "test_id": "VAL044",
+  "text": "이 퍼즐겜 이용 등급 공개됐나요? 동생 선물하려고요",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "퍼즐",
+  "reason": "연령 등급 확인 요청"
+ },
+ {
+  "test_id": "VAL045",
+  "text": "서로 다른 기기로 접속해도 같은 농장에 같이 들어갈 수 있나요?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "플랫폼 연동 지원 문의"
+ },
+ {
+  "test_id": "VAL046",
+  "text": "상대 국가랑 주고받은 협상 기록 저장해줘요, 누가 뭘 거절했는지 도통 기억 안 남.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "전략",
+  "reason": "외교 기록 기능 제안"
+ },
+ {
+  "test_id": "VAL047",
+  "text": "휴식하면 피로도가 2 줄어든다고 표시는 뜨는데 실제 수치가 그대로예요. 일정표를 잘못 본 건가 싶어서 다음 날까지 확인했는데 변함없네요.",
+  "expected_category": "bug_report",
+  "difficulty": "hard",
+  "genre": "육성",
+  "reason": "능력치 반영 오류"
+ },
+ {
+  "test_id": "VAL048",
+  "text": "후반에 나오는 독백이 무슨 뜻인지 이해가 안 갔어요. 번역 오류 제보가 아니라 해석을 같이 해보고 싶습니다.",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "비주얼노벨",
+  "reason": "문장 의미 질문"
+ },
+ {
+  "test_id": "VAL049",
+  "text": "전철이 종점에 섰는데 승객이 아무도 안 내림. 다들 차 안에서 출퇴근 3일째 하는 중ㅋㅋ",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "도시건설",
+  "reason": "승객 하차 불가"
+ },
+ {
+  "test_id": "VAL050",
+  "text": "섬 넘어가고 나서 항로 핀이 바다 한가운데로 밀려 있습니다. 원래 찍은 항구랑 위치가 안 맞아요.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "항해",
+  "reason": "항로 표시 좌표 오류"
+ },
+ {
+  "test_id": "VAL051",
+  "text": "내 가게 오늘 드디어 손님 500명 넘음 ㅋㅋ 기념으로 내부 사진 올려봄.",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "경영",
+  "reason": "플레이 사진 공유"
+ },
+ {
+  "test_id": "VAL052",
+  "text": "놀라게 하는 타이밍이 너무 잦아서 힘든데 버그는 아닌 것 같음. 갑작스러운 소리 강도를 낮추는 모드 따로 주면 안 돼요?",
+  "expected_category": "feature_request",
+  "difficulty": "hard",
+  "genre": "공포",
+  "reason": "공포 강도 선택 기능 요청"
+ },
+ {
+  "test_id": "VAL053",
+  "text": "이번 주 타임어택 챌린지에서 연습 모드 기록도 인정됨?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "플랫포머",
+  "reason": "커뮤니티 도전 규칙 문의"
+ },
+ {
+  "test_id": "VAL054",
+  "text": "한 명이 실수하면 다 같이 날아가는 규칙 개웃기다ㅋㅋ 친구들이랑 배 잡고 웃었음.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "파티",
+  "reason": "협동 웃음 요소 호평"
+ },
+ {
+  "test_id": "VAL055",
+  "text": "문 손잡이 돌아가는 소리만으로 긴장시키네; 귀신 안 보여줘도 무섭다.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "공포",
+  "reason": "환경음 연출 호평"
+ },
+ {
+  "test_id": "VAL056",
+  "text": "같은 밭인데 가을 되니까 풍경이 완전 달라짐. 농사보다 경치 구경을 더 했네 ㅎㅎ",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "계절 변화 호평"
+ },
+ {
+  "test_id": "VAL057",
+  "text": "협동 미션 한번 깨고 싶어서 파티 구함! 어제는 박자 안 맞아서 전멸했는데 초보도 같이 할 사람?",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "협동",
+  "reason": "공략 모집 게시글"
+ },
+ {
+  "test_id": "VAL058",
+  "text": "이번 업데이트에서 세금 계산법 바뀌었다던데 공식 설명 어디에 있나요? 제 숫자를 수정해 달라는 얘기는 아닙니다.",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "전략",
+  "reason": "규칙 변경 안내 요청"
+ },
+ {
+  "test_id": "VAL059",
+  "text": "동료한테 위험 위치 핑 찍는 기능 제발. 마이크 없는 사람이랑 할 때 너무 불편함.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "생존",
+  "reason": "팀원 신호 기능 요청"
+ },
+ {
+  "test_id": "VAL060",
+  "text": "비료 주는 날짜를 달력에 예약해두는 기능 있으면 편할 듯. 매번 수기로 챙기기 힘드네요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "밭 작업 예약 기능 제안"
+ }
+]

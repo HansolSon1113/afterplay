@@ -1,0 +1,930 @@
+[
+ {
+  "test_id": "C-001",
+  "text": "오늘 3시간 햇는대 아직 첫마을 근처에서 뱅뱅돔 ㅋㅋ 나만 길치임?",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-002",
+  "text": "아니 이번 신곡 채보 미쳤냐고ㅋㅋㅋㅋㅋ 손가락 꼬이는데 계속 웃음만 나옴ㅋㅋㅋ",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P03",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-003",
+  "text": "로딩 90%에서 멈춤 오늘만 세번째",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-004",
+  "text": "다음 맵 언제 열려요?? 지금 있는거 다 깼는데",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P12",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-005",
+  "text": "자원 탭의 철 수치가 실제 보유량과 다르게 표시됨. 건설 시 자원 부족 메시지가 출력되나 표시상으로는 충분함.",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P08",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-006",
+  "text": "솔플러는 사람 취급 안함? 매칭 10분째 안잡힘. 봇 채우기 왜 없음",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P06",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-007",
+  "text": "early access치고 content 양 미쳤음. / 동굴 내려갈수록 biome이 바뀌는데 몹 디자인도 하나하나 다 다름. 걍 Recommend.",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P05",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-008",
+  "text": "3막 보스 덱 뭐 들고감 독덱으로 계속 박다가 터짐",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P01",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-009",
+  "text": "울타리를 한 칸씩 클릭해서 세우는 게 생각보다 손목에 무리가 가더라고요. 밭이 넓어지니까 한 번 정리할 때마다 백 번 넘게 누르게 됩니다. 드래그로 쭉 이어서 설치할 수 있다면 정말 감사하겠습니다.",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-010",
+  "text": "4층 파밍 ㄱ? 10시 3명 구함 딜 되는분만 음챗 필수",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P06",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-011",
+  "text": "멀티로 하면 host 말고 나머지는 상자 열 때 inventory가 반쯤 비어서 보임. 다시 열면 정상인데 그 사이에 아이템 옮기면 그냥 증발함;;",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P05",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-012",
+  "text": "신고 넣은거 결과는 어디서 봄? 답장 하나도 안옴",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-013",
+  "text": "전반적으로 만족. 지형 고저차에 따른 명중률 보정이 전략성을 크게 높인다고 판단됨.",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P08",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-014",
+  "text": "요즘 업데이트 소식이 통 없네요... 2챕터는 언제쯤 나오려나...",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P10",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-015",
+  "text": "솔직히 처음엔 그림체만 보고 큰 기대는 안 했었습니다. 그런데 마을 사람들 대사가 날마다 조금씩 달라지는 게 참 정겹더라고요. 우체부 할아버지 이야기에서는 저도 모르게 울컥했어요.",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-016",
+  "text": "신고는 아니고 그냥 재밌어서요ㅎㅎ 친구들이랑 점수 내기 하는 중이에요",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P12",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-017",
+  "text": "되돌리기 한 칸 말고 여러 칸",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P07",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-018",
+  "text": "가구 회전 90도씩만 되는 거 너무 아쉽다ㅠ 대각선 배치 되면 진짜 밤새 할 듯 🙏",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P11",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-019",
+  "text": "오늘 시드 공유 4728193 첫상점에 레어 두장 뜸 개꿀",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P01",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-020",
+  "text": "엔딩 봄",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P07",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-021",
+  "text": "타격감 진짜 오지내요 칼 휘두를때 화면 살짝 멈추는거 그거 만든사람 상줘야됨",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-022",
+  "text": "얼음타워 업그레이드 했는데 왜 공속이 더 느려짐?? 원래 그런거예요?? 골드 아까움",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P12",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-024",
+  "text": "한판만 하려다 새벽 4시 됨 이 겜 사람 망치네",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P01",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-025",
+  "text": "궁 쓰는 순간 렉 걸리면서 캐릭이 공중에 뜸ㅋㅋ 그 상태로 맞으면 즉사 판정임 개억까",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P06",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-026",
+  "text": "sound design 레전드. 헤드셋 끼고 하면 뒤에서 나뭇가지 밟는 소리 날 때마다 소름",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P05",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-027",
+  "text": "채팅 치면 한글 마지막 글자 하나씩 짤림",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-028",
+  "text": "비 오는 날에도 물뿌리개로 따로 물을 줘야 작물이 자라는 것 같습니다. 도움말에는 비가 오면 물 준 것으로 처리된다고 적혀 있어서 이틀 그냥 두었는데 전부 시들어 버렸어요. 제가 잘못 이해한 거라면 죄송합니다.",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-029",
+  "text": "3배속은 없어요?? 2배속도 느림",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P12",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-030",
+  "text": "ㅋㅋㅋㅋ브금 계속 귀에 맴돌아서 공부를 못하겠음",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P03",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-031",
+  "text": "만원 값 함",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P07",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-032",
+  "text": "방금 판 이겼는데 결과창에 패배로 뜸 점수도 깎임 돌려내",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-033",
+  "text": "28스테이지 힌트 누르면 튕김",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P07",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-034",
+  "text": "설문 참여하면 정식 출시 때 뭔가 받을 수 있는 건가요? 그리고 혹시 나중에 휴대용 기기로도 나오는지 궁금합니다.",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-035",
+  "text": "1. 유닛 이동 경로 미리보기 필요. / 2. 턴 종료 시 미행동 유닛 알림.",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P08",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-036",
+  "text": "웨이브 15에서 좀비가 길로 안오고 타워 위로 걸어다니는데요?? 그래서 타워가 공격을 안함??",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P12",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-037",
+  "text": "범인 밝혀지는 장면에서 한참 멍하니 있었습니다... / 복선을 그렇게 깔아놨을 줄은... 오랜만에 좋은 이야기 봤네요.",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P10",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-038",
+  "text": "오늘의 방 완성✨ 테마는 비 오는 날 다락방 ☔️ #방꾸미기",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P11",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-039",
+  "text": "특별히 없음.",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P08",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-040",
+  "text": "제발 연습모드에 구간반복 좀ㅠㅠㅠ 마지막 10초 때문에 곡 전체를 50번 돌렸다고ㅋㅋㅋ",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P03",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-041",
+  "text": "지도 마커 다섯개가 머임 택도업슴 최소 스무개는 되야지",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-042",
+  "text": "드디어 하드 마지막곡 풀콤ㅠㅠㅠㅠ 30트만에 성공ㅠㅠ 인증합니다",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P03",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-043",
+  "text": "팀원 탈주하면 그판은 점수 안깎이게 해야되는거 아님? 혼자 셋 상대하라는게 말이됨",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "C-044",
+  "text": "정식 출시하면 가격 얼마 정도예요?? 데모 다 깨고 기다리는 중 🥲",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P11",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-045",
+  "text": "덱 리스트 전투중에도 보게 해주라 남은 카드 몇장인지 맨날 까먹음",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P01",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-046",
+  "text": "글씨가 좀 작아서... 눈 침침한 사람은 읽기가 힘듭니다... 폰트 크기 조절 정도는...",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P10",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-048",
+  "text": "머리 터지는데 행복함",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P07",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-049",
+  "text": "밤이 너무 김 진심. 3일차부터는 할 게 없어서 base에서 AFK만 함.. 침대 만들면 skip 되는 정도는 괜찮지 않나",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P05",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-050",
+  "text": "블투 이어폰 끼면 노트가 소리보다 늦게 내려오는거 나만 그럼?ㅠㅠ 싱크 조절 끝까지 땡겨도 판정 다 굿으로 뜸ㅠ",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P03",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-051",
+  "text": "고양이가 내가 깔아둔 쿠션 위에서만 자는 거 보고 심장 녹음 🥹🥹",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P11",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-052",
+  "text": "낚시가 저한테는 많이 어렵습니다. 손이 느려서 그런지 찌 움직이는 타이밍을 거의 못 맞춰요. 다른 건 다 괜찮으니 낚시만이라도 난이도를 따로 고를 수 있으면 하는 바람입니다.",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-053",
+  "text": "GTX 1060으로 돌아감? 최소사양엔 2060이라고 써있던데 옵션 다 낮추면 될 것 같기도 하고",
+  "expected_category": "other",
+  "author": "claude",
+  "persona": "P05",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "C-054",
+  "text": "유물 두개 같이 먹으면 카드 코스트가 마이너스로 내려감 0코짜리가 -1로 뜸 이거 버그 맞지",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P01",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-055",
+  "text": "2층 물레방아 있는방에서 벽점프 하다가 벽속으로 들어가버렷는대 못나옴 세이브 로드해도 그자리에서 다시 시작됨 ㅡㅡ",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "C-056",
+  "text": "탱커 어그로 개약해서 딜러가 맨날 대신 쳐맞음 도발 쿨을 줄이든가 범위를 늘리든가 뭐라도 해야될듯",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P06",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-057",
+  "text": "AI 난이도 '어려움'이 자원 보너스 외에 실질적 차이 없음. 행동 패턴 개선 요망.",
+  "expected_category": "feature_request",
+  "author": "claude",
+  "persona": "P08",
+  "channel": "설문"
+ },
+ {
+  "test_id": "C-058",
+  "text": "색감이 너무 포근해서 스샷 찍는 손이 안 멈춤 📸💗",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P11",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "C-059",
+  "text": "이번 패치 창술사 ㄹㅇ 재평가각 사기캐까진 아닌데 손맛이 미쳤음",
+  "expected_category": "praise",
+  "author": "claude",
+  "persona": "P06",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "C-060",
+  "text": "증거 목록에서 '찢어진 편지'를 두 번 제출하면 대화가 처음으로 돌아가버리네요... 의도된 건지는 모르겠으나 같은 대사만 몇 번을 봤는지...",
+  "expected_category": "bug_report",
+  "author": "claude",
+  "persona": "P10",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-001",
+  "text": "아니 곡 고르는 화면에서 노래 두개 겹쳐서 나옴ㅋㅋㅋㅋ 나만 이래??",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P03",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-002",
+  "text": "퇴근하고 2시간 낚시해서 드디어 87cm짜리 잡았다🎣 사진 남겨둬야지",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P08",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-003",
+  "text": "곡괭이질 마우스 꾹 누르고 있는거 말고 한번 눌러놓고 캐는 방식도 좀",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P01",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-005",
+  "text": "건물 철거를 취소해도 철거 비용이 차감됨. 동일 현상 3회 확인.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P05",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-006",
+  "text": "낙서하다가 결국 루엔 생일 그림까지 그려버림... 생일은 설정상 오늘이 맞겠지",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P07",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-007",
+  "text": "할머니가 첫 수확물이라고 편지를 보내주시는 부분에서 울컥했습니다. 저희 할머니 생각도 나고요. 오래 기억에 남을 것 같아요.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-008",
+  "text": "발생 위치: 시계탑 4층 / 벽에 매달린 상태로 피격되면 캐릭터가 벽 안쪽에 끼임. 이동 불가.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "G-010",
+  "text": "고스트차량 끄는거좀 생겼음함 앞이 안보여",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-011",
+  "text": "와 이거 6번 방 힌트가 바닥 타일이었네. 이런 거 발견할 때 기분이 너무 좋다.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P10",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-012",
+  "text": "discard pile 전투 중에도 열어볼 수 없나? 카드 카운팅하다 머리 터짐",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P06",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-013",
+  "text": "코스트 0으로 만든 카드가 다음 턴에 2코스트로 돌아옴. 영구 감소라고 적혀있는데?",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P06",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-014",
+  "text": "제가 적록색약이라 작물에 표시되는 아이콘의 색을 구분하기가 조금 어렵습니다. 색 말고 모양으로도 구별할 수 있으면 좋겠습니다.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-015",
+  "text": "여기 영상 첨부는 안 되나요 파일 선택 버튼을 못 찾겠습니다",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "G-016",
+  "text": "빗길 코너 도는맛 미쳤네 ㄹㅇ 손에 착착붙음",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-017",
+  "text": "갑자기 큰 소리가 나는 연출만 따로 음량을 조절할 수는 없을까요? 전체 음량을 줄이면 발소리도 잘 안 들려서요.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P11",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-018",
+  "text": "광석 6개 들고 탈출했는데 창고에는 4개 들어옴 가방 칸도 남았었음",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P01",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-019",
+  "text": "하 서이안 같은 애가 마지막에 먼저 손 잡아주는 게... 내가 이래서 얘 루트 못 놓잖아",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P07",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-020",
+  "text": "연습모드에서만 잡기풀기 입력 씹힘",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P12",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-021",
+  "text": "찌가 물 밑으로 쏙 들어가더니 그대로네요... 낚싯대를 거둘 수도 없어서 결국 껐다 켰어요🥲",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P08",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-022",
+  "text": "님들 저 드디어 별가루 98.4 찍음 ㅠㅠㅠ 스샷 박제합니다",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P03",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-023",
+  "text": "토지 가격과 지하 시설물 분포를 동일 지도에서 중첩 확인하는 기능 필요.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P05",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-024",
+  "text": "혹시 빨간 열쇠 어디서 먹나요? 위치만 살짝 알려주실 분. 풀이 자체는 말고!",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P10",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-025",
+  "text": "도로망 형성에 따라 상권이 자연스럽게 변화하는 점이 인상적이었음. 기존에 경험한 도시 건설 게임보다 도시의 변화 과정을 지켜보는 재미가 큼.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P05",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-026",
+  "text": "종이에 적어가며 풀고 있는데 그냥 빈 칸에 메모할 수 있게 해주면 안 되나. 숫자 후보만이라도.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P10",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-027",
+  "text": "7렙 후반에 드럼 들어오는 부분 채보 누가짰냐ㅋㅋ 진짜 개찰짐",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P03",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-028",
+  "text": "랭매 3판까진 리매치 좀",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P12",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-029",
+  "text": "mac 유저는 정식 출시까지 존버하면 됨?",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P06",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-030",
+  "text": "재현 2회. / 풍차 구간에서 가시 접촉 후 부활했으나 가시 피격 판정이 유지되는지 계속 사망합니다. 아무 입력도 하지 않은 상태입니다.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "G-031",
+  "text": "다음 시즌에 창고도 싹 초기화임?",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P01",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-032",
+  "text": "우유 배달 부탁을 받고 전부 전달했는데 아직도 주민이 우유를 기다리고 있다고 합니다. 혹시 제가 순서를 잘못 진행한 걸까요? 가방에는 남은 우유가 없습니다.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-033",
+  "text": "잔잔한 물소리가 참 좋다. 오늘은 낚싯대 던져놓고 한참 그냥 들었네🌿",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P08",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-034",
+  "text": "이어폰 문제인가 싶어 다른 게임도 켜봤습니다만 이 게임에서만 발생합니다. 일시정지 메뉴를 열면 숨소리가 점점 커집니다. 메뉴를 닫아도 그대로고요.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P11",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-035",
+  "text": "오늘 11시쯤 해안트랙 달리실분 초보임",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-036",
+  "text": "읽은 부분만 넘기는 스킵이 절실하다... 분기 하나 보려고 같은 독백을 지금 네 번째 읽고 있음",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P07",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-037",
+  "text": "도감 물고기 가나다순으로도 볼 수 있었으면! 이름만 기억나는 애 찾으려니까 한참 걸리네요ㅎㅎ",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P08",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-038",
+  "text": "후진하고 다시 앞으로 가면 시점이 계속 뒤를 보고있는데 저만그런가여",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P04",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-039",
+  "text": "아 에필로그 마지막 일러 진짜 반칙이지 이건. 한동안 엔딩 화면 못 끄고 있었음.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P07",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-040",
+  "text": "터널 내려가서 조명 하나씩 켤때 느낌 좋음 딱 이런거 하려고 샀다",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P01",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-041",
+  "text": "한 구역만 처음으로 돌리는 버튼이 필요합니다 진짜로. 40분 풀었는데 다 밀기는 좀 그렇잖아 ㅜ",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P10",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-042",
+  "text": "일단 관전중",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P12",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-043",
+  "text": "곡 재시작 키 따로 하나만 주라ㅠ 매번 esc 누르고 마우스 잡기 귀찮아 죽겠어",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P03",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-044",
+  "text": "저주덱으로도 클리어가 되는 게 신기함. 쓸모없어 보이던 카드들끼리 combo 터질 때 도파민 오짐.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P06",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-045",
+  "text": "스테이지 연습용 중간 체크포인트 선택 기능 건의. 특정 점프 구간만 반복 연습할 목적입니다.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "G-046",
+  "text": "방송에서 플레이해도 되는 게임인가요? 수익 창출은 하지 않습니다.",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P11",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-047",
+  "text": "순환버스 이용객 수가 음수로 표시됨. / 노선 04, 차량 8대, 게임 내 8월 12일 기준 -317명.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P05",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-048",
+  "text": "잼을 한 병씩 만드는 과정은 줄었으면 합니다. 과일이 몇백 개씩 쌓이기 시작하니 만드는 데 하루 저녁을 다 쓰게 되네요.",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-049",
+  "text": "카운터 터질때 모션 잘뽑았다",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P12",
+  "channel": "게시판"
+ },
+ {
+  "test_id": "G-050",
+  "text": "2-7 구간 별 조각 획득 직후 사망. 재입장 시 조각은 없고 수집 기록에도 미반영.",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P09",
+  "channel": "신고창"
+ },
+ {
+  "test_id": "G-051",
+  "text": "run seed 복사 버튼 하나만 달아줘라 메모장에 숫자 옮겨적다가 틀림",
+  "expected_category": "feature_request",
+  "author": "gpt",
+  "persona": "P06",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-052",
+  "text": "메인화면 브금 뭐임 ㅠㅠㅠㅠ 진심 너무 내취향인데 하루종일 듣고싶다",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P03",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-053",
+  "text": "차기 테스트 참여 시 기존 설문 응답자도 재신청해야 하는지 궁금함.",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P05",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-054",
+  "text": "정식으로 판매하실 때에는 패키지 가격을 어느 정도로 생각하고 계신지 궁금합니다.",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P02",
+  "channel": "설문"
+ },
+ {
+  "test_id": "G-055",
+  "text": "괴물이 생각보다 자주 나오지 않아서 좋았습니다. 나올지도 모른다는 생각으로 혼자 겁먹고 다니게 되더군요.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P11",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-056",
+  "text": "오늘은 영 꽝이네 ㅎㅎ",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P08",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-057",
+  "text": "튕겼다가 다시 들어가니 이동은 되는데 문이 전부 안열림 같이온 애는 잘 열고다니고",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P01",
+  "channel": "스팀리뷰"
+ },
+ {
+  "test_id": "G-058",
+  "text": "잠깐만 8장 대사 로그에 아직 안 나온 대사가 왜 떠...? 본문 다시 확인했는데 진짜 아직 안 나옴",
+  "expected_category": "bug_report",
+  "author": "gpt",
+  "persona": "P07",
+  "channel": "SNS"
+ },
+ {
+  "test_id": "G-059",
+  "text": "마지막 문제 풀고 처음 방 다시 가봤습니다. 소름. 처음에 괜히 있었던 물건이 아니었구나. 레벨 디자인 하신 분 박수 받아야 함.",
+  "expected_category": "praise",
+  "author": "gpt",
+  "persona": "P10",
+  "channel": "디스코드"
+ },
+ {
+  "test_id": "G-060",
+  "text": "패드 쓰는사람들 감도 몇으로놓고함? 난 지금 45인데 잘몰겟음",
+  "expected_category": "other",
+  "author": "gpt",
+  "persona": "P04",
+  "channel": "게시판"
+ }
+]

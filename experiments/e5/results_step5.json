@@ -1,0 +1,594 @@
+{
+ "val2_100refs_by_k": {
+  "1": {
+   "acc": 0.65,
+   "macro_f1": 0.6480614973262032
+  },
+  "2": {
+   "acc": 0.6833333333333333,
+   "macro_f1": 0.6790553778700331
+  },
+  "3": {
+   "acc": 0.6833333333333333,
+   "macro_f1": 0.6790553778700331
+  },
+  "5": {
+   "acc": 0.7333333333333333,
+   "macro_f1": 0.7265049949172658
+  },
+  "8": {
+   "acc": 0.7333333333333333,
+   "macro_f1": 0.7319716515368689
+  }
+ },
+ "loo_160": {
+  "1": {
+   "acc": 0.6375,
+   "macro_f1": 0.64381463469171
+  },
+  "2": {
+   "acc": 0.71875,
+   "macro_f1": 0.7191103962876051
+  },
+  "3": {
+   "acc": 0.73125,
+   "macro_f1": 0.7310759106772755
+  },
+  "5": {
+   "acc": 0.74375,
+   "macro_f1": 0.7440767973856208
+  },
+  "8": {
+   "acc": 0.75,
+   "macro_f1": 0.7484599018454525
+  },
+  "10": {
+   "acc": 0.76875,
+   "macro_f1": 0.766575914698568
+  }
+ },
+ "final": {
+  "k": 10,
+  "margin": 0.0030469000339508057
+ },
+ "test2": {
+  "E5-INT8 100 refs (k=3, preset)": {
+   "accuracy": 0.5166666666666667,
+   "ci95": [
+    0.39307594850843575,
+    0.6382515871422999
+   ],
+   "macro_f1": 0.5007137577869285,
+   "per_class": {
+    "bug_report": {
+     "precision": 0.556,
+     "recall": 0.667,
+     "f1": 0.606,
+     "support": 15
+    },
+    "feature_request": {
+     "precision": 0.3,
+     "recall": 0.2,
+     "f1": 0.24,
+     "support": 15
+    },
+    "praise": {
+     "precision": 0.462,
+     "recall": 0.8,
+     "f1": 0.585,
+     "support": 15
+    },
+    "other": {
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.571,
+     "support": 15
+    }
+   },
+   "by_difficulty": {
+    "easy": 0.639,
+    "mixed": 0.4,
+    "hard": 0.222
+   },
+   "confusion": [
+    [
+     10,
+     3,
+     2,
+     0
+    ],
+    [
+     2,
+     3,
+     10,
+     0
+    ],
+    [
+     2,
+     1,
+     12,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     6
+    ]
+   ],
+   "needs_review_rate": 0.43333333333333335,
+   "wrong_flagged": 19,
+   "wrong_total": 29,
+   "k": 3,
+   "margin": 0.0034,
+   "misclassified": [
+    {
+     "test_id": "TEST001",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "공장 배치 연구하는 재미는 있는데 같은 기계 줄을 40번 놓는 건 노가다임. 비슷한 라인 짓다가 손목 나갈 듯. 설계도 복붙 좀 만들어줘.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST003",
+     "difficulty": "easy",
+     "expected": "praise",
+     "predicted": "bug_report",
+     "text": "죽으면 처음부터인데도 다음 판에 들고 갈 조합 생각하느라 또 누르게 되는 거, 이거 중독성 심하네.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST005",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "praise",
+     "text": "엔딩 스포 말고, 첫 회차 클리어까지 보통 몇 시간 걸려요?",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST006",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "시즌 접속 보상은 신규 유저만 받는 건가요? 메뉴가 여러 개라 어느 공지에 조건이 적혔는지 모르겠어요.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST007",
+     "difficulty": "hard",
+     "expected": "feature_request",
+     "predicted": "bug_report",
+     "text": "은신 유닛이 걸리는 조건이 직관적이지 않음. 버그라기보단 시야 계산 범위를 배치 전에 표시해주면 훨씬 납득될 듯.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST009",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "음악 볼륨은 놔두고 노트 칠 때 나는 효과음만 따로 줄이게 해주세요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST010",
+     "difficulty": "mixed",
+     "expected": "bug_report",
+     "predicted": "praise",
+     "text": "스킬 설명은 깔끔한데 행동력 2 회복이라고 써놓고 실제로는 0 회복됨; 이건 좀 치명적이지.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST011",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "개인 최고 기록의 고스트 차량이랑 달리고 싶음, 숫자만 나오니까 내 주행이 어땠는지 모르겠어요.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST012",
+     "difficulty": "hard",
+     "expected": "bug_report",
+     "predicted": "feature_request",
+     "text": "둘이 동시에 버튼 누르는 미니게임인데 설명엔 각자 10점 준다고 써 있거든요. 근데 한 명 점수만 올라요. 협동 규칙인 줄 알고 다섯 번 더 해봐도 똑같음.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST020",
+     "difficulty": "mixed",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "내 컴이 좀 오래돼서 끊길까 걱정인데 권장 램 얼마나 필요함? 최적화 평가 말고 스펙이 궁금.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST023",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "사건 노트에 인물별 태그 추가 좀, 증언 수십 개라 누구 말인지 찾기도 힘듭니다.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST024",
+     "difficulty": "mixed",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "초반부터 점프가 너무 어렵네. 내가 못하는 건지 모르겠는데 입문자용 공략 모아둔 곳 있나요?",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST026",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "퍼즐 7구역까지 클리어 인증!! 주말 내내 이것만 했다 ㅋㅋ",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST027",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "일일 장부 UI는 보기 편해요. 근데 내역을 CSV로 내려받을 수 있으면 장기 운영할 때 훨씬 좋을 듯.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST030",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "praise",
+     "text": "어제 친구 셋이랑 보스 잡은 영상 편집했음 ㅋㅋ 웃겨서 올려봄.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST032",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "대시 입력 버퍼 시간 조절되면 좋겠음, 손 느린 사람은 연속 구간이 빡세서.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST033",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "이번에 만든 빌드 공유하는 게시판 여기 맞음? 잘못 올렸으면 옮길게요. 조합 얘기하고 싶어서.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST036",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "오염도 시스템 자체는 마음에 들어요. 다만 빨강·초록만으로 경고하지 말고 무늬나 숫자도 표시해주면 좋겠어요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST037",
+     "difficulty": "easy",
+     "expected": "praise",
+     "predicted": "feature_request",
+     "text": "힌트 한 줄 없어도 답 푸는 순간 아 이거였구나 싶어서 웃음 나는 퍼즐임.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST038",
+     "difficulty": "mixed",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "마지막 곡 너무 좋았어요 ㅠ 이거 제목이랑 작곡가 정보 어디서 확인하나요?",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST040",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "독 걸린 유닛이 행동 안 해도 지속 턴이 줄어드는 게 규칙인가요? 설명서 읽었는데 헷갈려서 확인하는 거예요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST041",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "갑툭튀가 매력인 건 아는데 번쩍이는 장면이 너무 심해요 ㅠ 시작 전에 섬광 경고 켜는 설정 있으면 좋겠어요.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST044",
+     "difficulty": "hard",
+     "expected": "feature_request",
+     "predicted": "bug_report",
+     "text": "골라인 넘었는데 골이 아닌 건지 내 눈이 이상한 건지 모르겠네. 판정 장면을 느리게 다시 볼 수 있게 해주세요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST047",
+     "difficulty": "easy",
+     "expected": "bug_report",
+     "predicted": "feature_request",
+     "text": "봄 12일에 심은 씨앗인데 다음 날 보니까 자라는 시간 3일 늘어났어; 계절도 안 바뀜.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST048",
+     "difficulty": "easy",
+     "expected": "bug_report",
+     "predicted": "feature_request",
+     "text": "롱노트 끝까지 누르고 있는데 마지막 박자에서만 미스 뜸. 세 판 연속 이러는데 왜죠?",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST055",
+     "difficulty": "hard",
+     "expected": "praise",
+     "predicted": "bug_report",
+     "text": "초반에 추위 때문에 계속 죽어서 욕 엄청 했거든. 근데 피난처 제대로 지은 뒤엔 그 고생까지 의미 있어짐. 결국 또 켰다.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST056",
+     "difficulty": "mixed",
+     "expected": "bug_report",
+     "predicted": "praise",
+     "text": "어려운 건 오히려 좋아요. 근데 발판에 닿지도 않았는데 밟은 걸로 처리돼서 바닥으로 떨어짐. 점프 타이밍 탓은 진짜 아니라고요 ㅅㅂ.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST058",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "웨이브 초반 1분은 진짜 할 게 없음... 2배속 버튼이라도 넣어주셈.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST059",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "입양한 양 이름 나중에 바꿀 수 있게 해줘ㅋㅋ 오타 난 채로 평생 키우는 중",
+     "needs_review": true
+    }
+   ]
+  },
+  "E5-INT8 160 refs (k=10, final)": {
+   "accuracy": 0.6833333333333333,
+   "ci95": [
+    0.5576599505698346,
+    0.7869429415882567
+   ],
+   "macro_f1": 0.6779038396685456,
+   "per_class": {
+    "bug_report": {
+     "precision": 0.632,
+     "recall": 0.8,
+     "f1": 0.706,
+     "support": 15
+    },
+    "feature_request": {
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.667,
+     "support": 15
+    },
+    "praise": {
+     "precision": 0.591,
+     "recall": 0.867,
+     "f1": 0.703,
+     "support": 15
+    },
+    "other": {
+     "precision": 1.0,
+     "recall": 0.467,
+     "f1": 0.636,
+     "support": 15
+    }
+   },
+   "by_difficulty": {
+    "easy": 0.806,
+    "mixed": 0.6,
+    "hard": 0.333
+   },
+   "confusion": [
+    [
+     12,
+     0,
+     3,
+     0
+    ],
+    [
+     1,
+     9,
+     5,
+     0
+    ],
+    [
+     2,
+     0,
+     13,
+     0
+    ],
+    [
+     4,
+     3,
+     1,
+     7
+    ]
+   ],
+   "needs_review_rate": 0.31666666666666665,
+   "wrong_flagged": 10,
+   "wrong_total": 19,
+   "k": 10,
+   "margin": 0.0030469000339508057,
+   "misclassified": [
+    {
+     "test_id": "TEST001",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "공장 배치 연구하는 재미는 있는데 같은 기계 줄을 40번 놓는 건 노가다임. 비슷한 라인 짓다가 손목 나갈 듯. 설계도 복붙 좀 만들어줘.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST006",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "시즌 접속 보상은 신규 유저만 받는 건가요? 메뉴가 여러 개라 어느 공지에 조건이 적혔는지 모르겠어요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST011",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "개인 최고 기록의 고스트 차량이랑 달리고 싶음, 숫자만 나오니까 내 주행이 어땠는지 모르겠어요.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST012",
+     "difficulty": "hard",
+     "expected": "bug_report",
+     "predicted": "praise",
+     "text": "둘이 동시에 버튼 누르는 미니게임인데 설명엔 각자 10점 준다고 써 있거든요. 근데 한 명 점수만 올라요. 협동 규칙인 줄 알고 다섯 번 더 해봐도 똑같음.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST019",
+     "difficulty": "mixed",
+     "expected": "bug_report",
+     "predicted": "praise",
+     "text": "가게 운영은 재밌는데 오늘 매출 8천 찍었거든요. 근데 장부엔 800으로 나오네요. 이거로 세금까지 매겨져서 빡침.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST020",
+     "difficulty": "mixed",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "내 컴이 좀 오래돼서 끊길까 걱정인데 권장 램 얼마나 필요함? 최적화 평가 말고 스펙이 궁금.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST023",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "사건 노트에 인물별 태그 추가 좀, 증언 수십 개라 누구 말인지 찾기도 힘듭니다.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST024",
+     "difficulty": "mixed",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "초반부터 점프가 너무 어렵네. 내가 못하는 건지 모르겠는데 입문자용 공략 모아둔 곳 있나요?",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST026",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "퍼즐 7구역까지 클리어 인증!! 주말 내내 이것만 했다 ㅋㅋ",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST030",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "praise",
+     "text": "어제 친구 셋이랑 보스 잡은 영상 편집했음 ㅋㅋ 웃겨서 올려봄.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST033",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "이번에 만든 빌드 공유하는 게시판 여기 맞음? 잘못 올렸으면 옮길게요. 조합 얘기하고 싶어서.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST034",
+     "difficulty": "easy",
+     "expected": "praise",
+     "predicted": "bug_report",
+     "text": "마지막 웨이브에서 자원 딱 하나 남겨놓고 역전했는데 난이도 곡선 기가 막힌다.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST040",
+     "difficulty": "hard",
+     "expected": "other",
+     "predicted": "bug_report",
+     "text": "독 걸린 유닛이 행동 안 해도 지속 턴이 줄어드는 게 규칙인가요? 설명서 읽었는데 헷갈려서 확인하는 거예요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST041",
+     "difficulty": "mixed",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "갑툭튀가 매력인 건 아는데 번쩍이는 장면이 너무 심해요 ㅠ 시작 전에 섬광 경고 켜는 설정 있으면 좋겠어요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST044",
+     "difficulty": "hard",
+     "expected": "feature_request",
+     "predicted": "bug_report",
+     "text": "골라인 넘었는데 골이 아닌 건지 내 눈이 이상한 건지 모르겠네. 판정 장면을 느리게 다시 볼 수 있게 해주세요.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST049",
+     "difficulty": "easy",
+     "expected": "other",
+     "predicted": "feature_request",
+     "text": "실물 카드 굿즈도 팔 생각 없나요? 소장하고 싶은데",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST055",
+     "difficulty": "hard",
+     "expected": "praise",
+     "predicted": "bug_report",
+     "text": "초반에 추위 때문에 계속 죽어서 욕 엄청 했거든. 근데 피난처 제대로 지은 뒤엔 그 고생까지 의미 있어짐. 결국 또 켰다.",
+     "needs_review": true
+    },
+    {
+     "test_id": "TEST056",
+     "difficulty": "mixed",
+     "expected": "bug_report",
+     "predicted": "praise",
+     "text": "어려운 건 오히려 좋아요. 근데 발판에 닿지도 않았는데 밟은 걸로 처리돼서 바닥으로 떨어짐. 점프 타이밍 탓은 진짜 아니라고요 ㅅㅂ.",
+     "needs_review": false
+    },
+    {
+     "test_id": "TEST059",
+     "difficulty": "easy",
+     "expected": "feature_request",
+     "predicted": "praise",
+     "text": "입양한 양 이름 나중에 바꿀 수 있게 해줘ㅋㅋ 오타 난 채로 평생 키우는 중",
+     "needs_review": false
+    }
+   ]
+  },
+  "TF-IDF char2-4 100 refs (k=3)": {
+   "accuracy": 0.7166666666666667,
+   "macro_f1": 0.7134311091207642,
+   "k": 3
+  },
+  "TF-IDF char2-4 160 refs (k=10)": {
+   "accuracy": 0.85,
+   "macro_f1": 0.8504820170559882,
+   "k": 10
+  }
+ }
+}

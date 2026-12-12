@@ -22,3 +22,19 @@ python eval/eval_validation.py --mock
 - 결과는 `eval/results_<tag>.json` 으로 저장 → 보고서 증거로 사용.
 - 60건이 DynamoDB에 저장된다(요청마다 새 UUID v4). 데모 데이터에 섞이면 삭제할 것.
 - 의존성: 표준 라이브러리 + (`--lambda` 사용 시) boto3.
+
+
+## 추가 데이터 (12/12)
+| 파일 | 내용 | 용도 |
+|---|---|---|
+| `val2_60.json` | GPT 생성 검증 60개 | E5 분류기 설정 비교(이미 학습에 사용) |
+| `test2_60.json` | GPT 생성 독립 테스트 60개 | 한 번 평가된 뒤 학습에 사용. **Qwen 비교용으로 돌려 주세요** |
+| `test3_116.json` | 최종 독립 평가 116개 (Claude 58 + GPT 58, 페르소나·채널 다양) | **Qwen 비교용으로 돌려 주세요.** `author/persona/channel`은 채점에 안 쓰임 |
+| `test3_exclusions.json` | TEST3에서 제외한 4개와 사유 | 참고 |
+
+실행 (현재 Qwen Lambda를 E5로 교체하기 **전에** 먼저):
+```
+python eval/eval_validation.py --lambda <추론 Lambda 이름> --data test2_60.json
+python eval/eval_validation.py --lambda <추론 Lambda 이름> --data test3_116.json
+```
+모든 데이터는 과제용 합성(가상) 피드백이며 실제 유저 의견이 아님.
