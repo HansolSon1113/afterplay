@@ -12,6 +12,7 @@ import numpy as np
 
 from core.classifier_np import CATS, Classifier
 from core.e5_embed import E5
+from core import ft_classifier
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM_THRESHOLD = float(os.getenv("SIM_THRESHOLD", "0.88"))  # cosine cutoff for similar reports; E5 sims are high overall (unrelated same-game pairs reach ~0.91), measured on pairs_46
@@ -38,7 +39,8 @@ class Analyzer:
 
     def __init__(self, model_file="model_int8.onnx"):
         self.enc = E5(model_file=model_file)
-        self.clf = Classifier()
+        self.clf = Classifier()          # numpy hybrid: fallback + category centroids (evidence sentence)
+        self.ft = ft_classifier.FTClassifier() if ft_classifier.available() else None   # fine-tuned e5-base (preferred)
         self._kiwi = None
 
     @property
@@ -147,7 +149,7 @@ class Analyzer:
         sents = self.sentences(text) or [text]
         E = self.enc.encode([text] + sents)
         e, S = E[0], E[1:]
-        cls = self.clf.classify(text, e)
+        cls = self.ft.classify(text) if self.ft else self.clf.classify(text, e)
         category, needs_review = cls["category"], cls["needs_review"]
         summary = sents[int(np.argmax(S @ e))]                                   # most representative sentence
         evidence = sents[int(np.argmax(S @ self.centroid[CATS.index(category)]))]  # most category-like sentence

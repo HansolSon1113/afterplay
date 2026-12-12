@@ -8,6 +8,7 @@ from config import (
     MODEL_VERSION,
     PIPELINE_VERSION,
     EMBEDDING_MODEL,
+    CLASSIFIER_MODEL,
     ENABLE_SIMILARITY_SEARCH,
 )
 
@@ -153,6 +154,7 @@ class AnalysisService:
 
             "model_version": MODEL_VERSION,
             "embedding_model": EMBEDDING_MODEL,
+            "classifier_model": CLASSIFIER_MODEL,
             "pipeline_version": PIPELINE_VERSION,
 
             "created_at": created_at,

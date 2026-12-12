@@ -22,9 +22,10 @@ ENABLE_SIMILARITY_SEARCH = (
 )
 SIMILARITY_MAX_CANDIDATES = 100
 
-MODEL_VERSION = os.getenv("MODEL_VERSION", "afterplay-e5-hybrid-v0.3.0")
-PIPELINE_VERSION = "3.0.0"
-EMBEDDING_MODEL = "multilingual-e5-small-int8"
+MODEL_VERSION = os.getenv("MODEL_VERSION", "afterplay-e5base-ft-v1.0.0")
+PIPELINE_VERSION = "3.1.0"
+EMBEDDING_MODEL = "multilingual-e5-small-int8"          # keywords / summary / similar reports
+CLASSIFIER_MODEL = "multilingual-e5-base-finetuned-fp32"   # category (falls back to a numpy hybrid if the model file is missing)
 
 CATEGORIES = (
     "bug_report",

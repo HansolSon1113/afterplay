@@ -2,6 +2,7 @@
 Run from the repo root:   python tests/test_e5_local.py
 Needs: pip install moto[dynamodb] boto3 pydantic numpy onnxruntime tokenizers
 Env:   E5_MODEL_DIR=<folder with model_int8.onnx + tokenizer.json>   (the Docker build puts it in /opt/models/e5)
+       FT_MODEL_DIR=<folder with model.onnx + tokenizer.json of the fine-tuned classifier> (optional; /opt/models/ft in the image)
 """
 import base64, json, os, sys, unittest
 
@@ -65,7 +66,7 @@ class E2E(unittest.TestCase):
         self.assertEqual(b["category"], "bug_report")
         for k in ("request_id", "category_confidence", "keywords", "summary", "evidence", "needs_review", "model_version", "pipeline_version", "latency_ms", "created_at", "similar_feedback", "revision"):
             self.assertIn(k, b)
-        self.assertEqual(b["model_version"], "afterplay-e5-hybrid-v0.3.0")
+        self.assertEqual(b["model_version"], "afterplay-e5base-ft-v1.0.0")
         self.assertFalse(any("sentiment" in k or k == "generation_model" for k in b), list(b))
         self.assertNotIn("embedding_b64", b)
         self.assertIn(b["evidence"], BUG); self.assertIn(b["summary"], BUG)
@@ -75,6 +76,7 @@ class E2E(unittest.TestCase):
         self.assertEqual(len(base64.b64decode(item["embedding_b64"])), 384 * 2)         # float16 x 384
         self.assertEqual(item["original_prediction"]["category"], "bug_report")
         self.assertEqual(item["project_id"], "AFTERPLAY")
+        self.assertEqual(item["classifier_model"], "multilingual-e5-base-finetuned-fp32")
 
     def test_02_similar_feedback_uses_stored_embeddings(self):
         self.post(U1, BUG)
@@ -108,6 +110,16 @@ class E2E(unittest.TestCase):
         self.assertEqual(st, 200, b)
         item = boto3.resource("dynamodb").Table("afterplay-feedback").get_item(Key={"request_id": "550e8400-e29b-41d4-a716-446655440009"})["Item"]
         self.assertNotIn("test@abc.com", item["input"]); self.assertNotIn("010-1234", item["input"])
+
+    def test_01b_fine_tuned_classifier_used_when_present(self):
+        from core import e5_engine
+        eng = e5_engine.get_engine()
+        if not os.path.exists(os.path.join(os.getenv("FT_MODEL_DIR", "/nonexistent"), "model.onnx")):
+            self.skipTest("FT_MODEL_DIR not set: using the numpy hybrid fallback")
+        self.assertIsNotNone(eng.ft)
+        r = e5_engine.analyze("보스 클리어했는데 문이 안 열려요")
+        self.assertAlmostEqual(sum(r["category_probabilities"].values()), 1.0, places=2)
+        self.assertEqual(r["category"], "bug_report")
 
     def test_06_crud(self):
         for rid, text in ((U1, BUG), (U3, "보스 음악 진짜 좋다 소름 돋음 ㅠㅠ")):
