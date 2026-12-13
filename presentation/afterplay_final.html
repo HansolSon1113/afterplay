@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFTERPLAY 최종 발표</title>
+<!--
+  AFTERPLAY final presentation. Each slide is designed on a 960x540 (16:9) canvas and scaled to the screen.
+  Scroll down, or press ↓ / → / Space / PageDown for the next slide (↑ / ← / PageUp: previous).
+  F: full screen   N: speaker notes   Home / End: first·last   #5 in the URL opens slide 5
+  Blocks of each slide appear one after another when the slide comes into view; charts grow, numbers count up.
+  Icons: <i class="it" data-i="name" data-t="tone"></i> is filled with an SVG icon at load (see ICONS below).
+-->
+<style>
+:root{--bg:#090d16;--card:#111827;--inner:#0c1220;--line:#1e2a40;--text:#d6dded;--strong:#eef3ff;--muted:#8a98b2;--eyebrow:#6f93d4;
+--blue:#8db4ee;--blued:#1a2e50;--bug:#e0788a;--bugd:#3e2029;--feat:#67bcd9;--featd:#14324a;--praise:#62c19b;--praised:#143a30;--other:#a796e3;--otherd:#29264c;--amber:#e0c180;--amberd:#352a1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05080f}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.slide{width:960px;height:540px;position:relative;overflow:hidden;background:var(--bg);padding:40px 56px 0;word-break:keep-all;overflow-wrap:break-word}
+/* ---- scroll stage: one slide per screen, 960x540 design scaled to fit ---- */
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html.narrow{scroll-snap-type:none}
+.page{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+.narrow .page{height:auto;padding:6px 0}
+.slot{position:relative;overflow:hidden;box-shadow:0 10px 40px #0008}
+.slot>.slide{position:absolute;left:0;top:0;transform-origin:0 0}
+/* ---- reveal on scroll ---- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv[data-anim="left"]{transform:translateX(-36px)}
+.rv[data-anim="right"]{transform:translateX(36px)}
+.rv[data-anim="zoom"]{transform:scale(.82)}
+.rv[data-anim="fade"]{transform:none}
+.in .rv{opacity:1;transform:none}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.2s + .4s)}
+.in .bar{transform:none}
+.val,.pt,.pl{opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--i)*.2s + 1s)}
+.pt,.pl{transition-delay:calc(var(--i)*.28s + .5s)}
+.in .val,.in .pt,.in .pl{opacity:1}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s ease .45s}
+.in .ln{stroke-dashoffset:0}
+.pkts{opacity:0;transition:opacity .8s ease}
+.in .pkts{opacity:1;transition-delay:2.2s}
+.glow{position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(circle at 30% 40%,#2d5bb833,transparent 38%),radial-gradient(circle at 75% 65%,#7a66c22b,transparent 40%),radial-gradient(circle at 60% 20%,#3b9c781f,transparent 35%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-4%,-3%) rotate(0deg)}to{transform:translate(5%,4%) rotate(8deg)}}
+/* ---- controls ---- */
+.hud{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:4px;padding:5px 6px;background:#111827e6;border-radius:999px;box-shadow:0 4px 18px #0007;z-index:10;transition:opacity .3s;opacity:.45}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{background:none;border:0;color:#b7c2d9;font:inherit;font-size:13px;font-weight:650;min-width:32px;height:30px;padding:0 10px;border-radius:999px;cursor:pointer}
+.hud button:hover,.hud button[aria-pressed="true"]{background:#1e2a42;color:#eef3ff}
+.hud .count{font-size:13px;color:#8391ab;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+body.idle .hud{opacity:0;pointer-events:none}
+.notes{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);width:min(860px,calc(100vw - 32px));max-height:30vh;overflow:auto;background:#0d1422f2;color:#d6dded;font-size:15px;line-height:1.6;padding:14px 18px;border-radius:12px;box-shadow:0 6px 24px #0009;z-index:9;display:none}
+body.show-notes .notes{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.bar,.val,.pt,.pl,.ln{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.glow{animation:none}.pkts{display:none}}
+@media print{.hud,.notes{display:none!important}html{scroll-snap-type:none}.page{height:auto;break-after:page}.rv,.bar,.val,.pt,.pl{opacity:1!important;transform:none!important}.ln{stroke-dashoffset:0!important}}
+/* ---- slide frame ---- */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--eyebrow);line-height:18px}
+.title{font-size:34px;font-weight:800;color:var(--strong);line-height:1.25;margin-top:8px;letter-spacing:-.6px;white-space:nowrap}
+.body{position:absolute;left:56px;right:56px;top:138px;bottom:36px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px}
+.inner{background:var(--inner);border-radius:10px}
+.row{display:flex}.col{display:flex;flex-direction:column}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* card header: icon tile + heading, used on every card */
+.ch{display:flex;align-items:center;gap:12px}
+.it{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-style:normal;background:var(--blued);color:var(--blue)}
+.it svg{width:20px;height:20px}
+.it.sm{width:28px;height:28px;border-radius:8px}.it.sm svg{width:16px;height:16px}
+.it[data-t="red"]{background:var(--bugd);color:var(--bug)}.it[data-t="cyan"]{background:var(--featd);color:var(--feat)}
+.it[data-t="green"]{background:var(--praised);color:var(--praise)}.it[data-t="purple"]{background:var(--otherd);color:var(--other)}
+.it[data-t="amber"]{background:var(--amberd);color:var(--amber)}
+.it.n{font-size:16px;font-weight:800}
+.h{font-size:18px;font-weight:750;color:var(--strong);line-height:1.35}
+.b{font-size:15px;color:var(--text);line-height:1.55}
+.s{font-size:14px;color:var(--muted);line-height:1.55}
+.xs{font-size:13px;color:var(--muted);line-height:1.5}
+.b,.s,.xs{text-wrap:pretty}.h{text-wrap:balance}
+.k{color:var(--strong);font-weight:750}
+.lab{font-size:13px;font-weight:700;color:var(--eyebrow);letter-spacing:.3px}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.li{position:relative;padding-left:16px}
+.li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:#3f5d96}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;line-height:18px}
+.p-bug{background:var(--bugd);color:var(--bug)} .p-feat{background:var(--featd);color:var(--feat)} .p-praise{background:var(--praised);color:var(--praise)} .p-other{background:var(--otherd);color:var(--other)}
+.big{font-weight:850;color:var(--strong);letter-spacing:-1px;line-height:1.1}
+.chart{position:relative}
+svg.arrows{position:absolute;left:0;top:0;width:960px;height:540px;pointer-events:none}
+/* architecture nodes */
+.node{position:absolute;background:var(--card);border-radius:12px;padding:10px 12px}
+.node .nt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:750;color:var(--strong);line-height:20px;white-space:nowrap}
+.node .nt svg{width:18px;height:18px;flex-shrink:0}
+.node .ns{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px;white-space:nowrap}
+.node.hl{background:#14203a}
+table.tb{border-collapse:collapse;width:100%}
+table.tb th{font-size:13px;color:#9fb0cc;background:#16203a;text-align:left;padding:9px 12px;font-weight:700}
+table.tb td{font-size:14px;color:var(--text);padding:9px 12px;border-bottom:1px solid #1e2a40;line-height:1.45;vertical-align:top}
+table.tb tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+
+<!-- ============ 0. COVER ============ -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding:0 80px" data-notes="(5초) AFTERPLAY 팀의 최종 발표를 시작하겠습니다. 게임 피드백을 AI로 분류하는 서버리스 QA 서비스입니다.">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="eyebrow">CLOUD COMPUTING · FINAL TEAM PROJECT</div>
+  <div class="row" style="align-items:center;gap:20px;margin-top:22px">
+    <svg data-anim="zoom" style="width:66px;height:66px;flex-shrink:0" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5a68b0" stop-opacity=".6"/><stop offset="1" stop-color="#3a3f80" stop-opacity=".5"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#111827"/><path d="M19 11 52 31q3 2 0 4L19 54q-5 3-5-3V14q0-6 5-3Z" fill="url(#lg)" stroke="#6f7cc0" stroke-opacity=".8" stroke-width="1.6" stroke-linejoin="round"/><path d="m22 33 20-1" stroke="#8b97d6" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>
+    <div style="font-size:60px;font-weight:850;letter-spacing:2px;color:#c9d4ec;line-height:1.1">AFTERPLAY</div>
+  </div>
+  <div style="font-size:27px;font-weight:750;color:var(--strong);margin-top:24px;line-height:1.4">게임 피드백을 AI로 분류하는 서버리스 QA 서비스</div>
+  <div style="font-size:17px;color:var(--muted);margin-top:10px;line-height:1.5">유형 분류 · 키워드·요약 · 유사 제보 후보 · 프로젝트 연동 API</div>
+  <div class="row" style="gap:10px;margin-top:30px">
+    <span class="pill p-bug">버그 제보</span><span class="pill p-feat">개선 요청</span><span class="pill p-praise">칭찬</span><span class="pill p-other">기타</span>
+  </div>
+  <div style="position:absolute;left:80px;bottom:36px;font-size:15px;color:#9fb0cc">손한솔 · 임가영 &nbsp;|&nbsp; 2026.12</div>
+  <div style="position:absolute;right:80px;bottom:36px;font-size:14px;color:#6f7d96">d9187wwfn0p8v.cloudfront.net</div>
+</section>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<section class="slide" data-notes="(20초) 게임을 출시하면 스토어 리뷰, 커뮤니티, 인게임 제보로 피드백이 계속 쌓입니다. 담당자가 하나씩 읽고 버그인지 요청인지 나누고, 같은 문제가 이미 들어왔는지 찾는 데 시간이 듭니다. AFTERPLAY는 이 과정을 자동화합니다. 주요 사용자는 게임 개발팀의 QA·운영 담당자이고, 최종 기능은 오른쪽 네 가지입니다.">
+  <div class="eyebrow">01 · 프로젝트 개요</div>
+  <div class="title">쌓이는 게임 피드백, 분류와 중복 확인을 자동으로</div>
+  <div class="body row" style="gap:16px">
+    <div class="col" style="width:300px;gap:14px">
+      <div class="card" style="flex:1">
+        <div class="ch"><i class="it" data-i="warning" data-t="amber"></i><div class="h">해결하려는 문제</div></div>
+        <div class="b" style="margin-top:12px">피드백이 쌓일수록 읽고 나누고 중복을 찾는 데 사람 손이 든다</div>
+        <div class="s" style="margin-top:6px">스토어 리뷰 · 커뮤니티 · 인게임 제보, 말투도 제각각</div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="ch"><i class="it" data-i="users"></i><div class="h">주요 사용자</div></div>
+        <div class="b" style="margin-top:12px">게임 개발팀의 QA · 운영 담당자</div>
+        <div class="s" style="margin-top:6px">게임 클라이언트는 API 키로 제보를 직접 전송</div>
+      </div>
+    </div>
+    <div class="grid2" style="flex:1;grid-template-rows:1fr 1fr">
+      <div class="card"><div class="ch"><i class="it" data-i="bug" data-t="red"></i><div class="h">AI 유형 분류</div></div><div class="s" style="margin-top:12px">버그 · 개선 · 칭찬 · 기타와 신뢰도<br>신뢰도가 낮으면 '검토 필요' 표시</div></div>
+      <div class="card"><div class="ch"><i class="it" data-i="tag" data-t="cyan"></i><div class="h">키워드 · 요약 · 근거</div></div><div class="s" style="margin-top:12px">원문에서 그대로 뽑은 요약과<br>판단 근거 문장</div></div>
+      <div class="card"><div class="ch"><i class="it" data-i="layers" data-t="green"></i><div class="h">유사 제보 후보</div></div><div class="s" style="margin-top:12px">E5 임베딩 코사인 0.88 이상<br>최종 판단은 관리자</div></div>
+      <div class="card"><div class="ch"><i class="it" data-i="link" data-t="purple"></i><div class="h">프로젝트 연동 API</div></div><div class="s" style="margin-top:12px">프로젝트 등록 → ID · API 키 발급<br>게임이 제보를 직접 전송</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ARCHITECTURE ============ -->
+<section class="slide" data-order="x" data-notes="(40초) 전체가 서버리스입니다. 프론트는 S3에 두고 CloudFront로 HTTPS 배포하고, 관리자는 Cognito로 로그인합니다. 모든 API는 API Gateway를 거칩니다. 조회·수정은 CRUD Lambda가 DynamoDB를 읽고 씁니다. 분석 요청은 추론 Lambda가 202로 접수만 하고 저장하면, DynamoDB Streams가 같은 Lambda를 다시 깨워 비동기로 분석해 결과를 저장합니다. 게임 클라이언트는 프로젝트 API 키로 같은 경로에 제보합니다. 추론 이미지는 CodeBuild가 만들어 ECR에 올리고, 로그와 지표는 CloudWatch로 모읍니다.">
+  <div class="eyebrow">02 · 최종 시스템 아키텍처</div>
+  <div class="title">요청은 즉시 접수하고, 분석은 스트림으로 비동기 처리</div>
+  <svg class="arrows" viewBox="0 0 960 540">
+    <line data-flow="0" x1="216" y1="178" x2="262" y2="166" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="0" data-lag="0.25" x1="216" y1="190" x2="262" y2="240" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="0" data-lag="0.1" x1="216" y1="204" x2="262" y2="322" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="0" data-lag="0.4" x1="216" y1="368" x2="262" y2="352" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="1" x1="456" y1="326" x2="496" y2="254" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="1" data-lag="0.2" x1="456" y1="356" x2="496" y2="392" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="2" x1="696" y1="250" x2="732" y2="296" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="2" data-lag="0.2" x1="696" y1="388" x2="732" y2="356" stroke="#5b7fc4" stroke-width="2" data-head="end"/>
+    <line data-flow="3" x1="770" y1="392" x2="700" y2="428" stroke="#62c19b" stroke-width="2" stroke-dasharray="5 4" data-head="end"/>
+    <line x1="598" y1="468" x2="598" y2="452" stroke="#8a98b2" stroke-width="2" data-head="end"/>
+  </svg>
+  <div class="node" style="left:56px;top:156px;width:160px;height:64px"><div class="nt"><svg data-i="monitor" style="color:#8db4ee"></svg>관리자</div><div class="ns">웹 브라우저</div></div>
+  <div class="node" style="left:56px;top:332px;width:160px;height:64px"><div class="nt"><svg data-i="gamepad" style="color:#a796e3"></svg>게임 클라이언트</div><div class="ns">X-Game-Key 헤더</div></div>
+  <div class="node" style="left:266px;top:138px;width:190px;height:60px"><div class="nt"><svg data-i="cloud" style="color:#8db4ee"></svg>CloudFront + S3</div><div class="ns">정적 웹 · HTTPS · OAC</div></div>
+  <div class="node" style="left:266px;top:212px;width:190px;height:60px"><div class="nt"><svg data-i="key" style="color:#8db4ee"></svg>Cognito</div><div class="ns">로그인 · admin 그룹</div></div>
+  <div class="node hl" style="left:266px;top:296px;width:190px;height:84px"><div class="nt"><svg data-i="route" style="color:#8db4ee"></svg>API Gateway</div><div class="ns">REST /prod · 메서드 12개<br>Cognito 인증 · 게임 5 rps</div></div>
+  <div class="node" style="left:500px;top:220px;width:196px;height:64px"><div class="nt"><svg data-i="lambda" style="color:#e0c180"></svg>Lambda · CRUD</div><div class="ns">조회 · 수정 · 프로젝트 관리</div></div>
+  <div class="node hl" style="left:500px;top:356px;width:196px;height:94px"><div class="nt"><svg data-i="lambda" style="color:#e0c180"></svg>Lambda · 추론</div><div class="ns">컨테이너 · 4096MB · CPU<br>① 접수 202 ② 스트림 분석<br>e5-base 분류 (ONNX)</div></div>
+  <div class="node" style="left:736px;top:262px;width:168px;height:128px"><div class="nt"><svg data-i="db" style="color:#62c19b"></svg>DynamoDB</div><div class="ns">feedback<br>· GSI 프로젝트·시간<br>· Streams (접수 건)<br>games · 키 SHA-256</div></div>
+  <div style="position:absolute;left:770px;top:404px;font-size:13px;color:var(--praise);font-weight:700">Streams 트리거</div>
+  <div class="node" style="left:56px;top:466px;width:400px;height:44px;display:flex;align-items:center;gap:10px"><div class="nt"><svg data-i="eye" style="color:#8db4ee"></svg>CloudWatch</div><div class="ns" style="margin:0">로그(JSON) + 지표: 성공 · 실패 · 지연 · 저신뢰</div></div>
+  <div class="node" style="left:500px;top:468px;width:404px;height:42px;display:flex;align-items:center;gap:10px"><div class="nt"><svg data-i="box" style="color:#8db4ee"></svg>배포</div><div class="ns" style="margin:0">GitHub → CodeBuild → ECR · 모델 sha256 검증</div></div>
+</section>
+
+<!-- ============ 3. WHY CPU ============ -->
+<section class="slide" data-notes="(35초) 추론을 Lambda GPU가 아니라 Lambda CPU로 돌린 이유입니다. 처음에는 Lambda GPU를 쓰려고 12월 12일에 GPU 할당량 증가를 요청했지만 개발 기간 안에 처리되지 않았습니다. 그래서 CPU로 진행하면서 정말 GPU가 필요한지 따져 봤습니다. 우리 서비스는 사용자가 볼 때마다 추론하는 구조가 아니라, 피드백이 들어올 때 한 번 분석해 저장하고 담당자는 나중에 저장된 결과를 봅니다. 실시간 응답이 필요 없고, Lambda는 요청만큼 인스턴스가 늘어나 병렬로 처리합니다. 실측으로 4,440건을 1.4분에 끝냈고, 1건은 0.28초, 비용은 1,000건당 0.025달러였습니다. GPU가 줄여 줄 수 있는 건 건당 0.28초뿐인데 사용자는 그 시간을 기다리지 않으므로, GPU 비용을 추가로 쓸 이유가 없다고 판단했습니다.">
+  <div class="eyebrow">03 · 추론 인프라 결정</div>
+  <div class="title">Lambda GPU 없이 CPU로 충분했던 이유</div>
+  <div class="body row" style="gap:16px">
+    <div class="col" style="flex:1;gap:12px">
+      <div class="card" style="flex:1;padding:16px 20px">
+        <div class="ch"><i class="it" data-i="lock" data-t="amber"></i><div class="h">제약: GPU 할당량이 처리되지 않았다</div></div>
+        <div class="s" style="margin-top:8px">Lambda GPU를 쓰려고 12/12 GPU 할당량 증가를 요청<br>개발 기간 안에 처리되지 않아 CPU로 진행하며 필요성을 다시 검토</div>
+      </div>
+      <div class="card" style="flex:1;padding:16px 20px">
+        <div class="ch"><i class="it" data-i="inbox" data-t="cyan"></i><div class="h">서비스 특성: 미리 분석해 두고 나중에 본다</div></div>
+        <div class="s" style="margin-top:8px">피드백이 들어올 때 <span class="k">한 번</span> 분석해 저장 → 담당자는 나중에 조회<br>조회할 때는 추론 0회, 실시간 응답이 필요 없는 이벤트 처리</div>
+      </div>
+      <div class="card" style="flex:1;padding:16px 20px">
+        <div class="ch"><i class="it" data-i="cpu" data-t="green"></i><div class="h">병렬 처리: 요청만큼 Lambda가 늘어난다</div></div>
+        <div class="s" style="margin-top:8px">실측 <span class="k">4,440건을 1.4분</span>에 처리 (20개 동시 호출)<br>1건 중앙값 0.28초 · p95 0.44초 · 실패 0건</div>
+      </div>
+    </div>
+    <div class="card col" style="width:300px;padding:18px 20px">
+      <div class="ch"><i class="it" data-i="coin"></i><div class="h">GPU로 얻을 이득은?</div></div>
+      <div class="inner" style="margin-top:14px;padding:12px 14px">
+        <div class="lab">Lambda CPU 계산 비용 (실측)</div>
+        <div class="row" style="align-items:baseline;gap:6px;margin-top:2px"><span class="big" style="font-size:34px;color:var(--praise)" data-count="0.025" data-dec="3" data-prefix="$">$0.025</span><span class="s">/ 1,000건</span></div>
+        <div class="xs">4,440건 전체 $0.11</div>
+      </div>
+      <div class="inner" style="margin-top:10px;padding:12px 14px">
+        <div class="lab" style="color:#c08a96">GPU가 줄여 줄 수 있는 시간</div>
+        <div class="row" style="align-items:baseline;gap:6px;margin-top:2px"><span class="big" style="font-size:34px;color:var(--bug)" data-count="0.28" data-dec="2">0.28</span><span class="s">초 / 건 (최대)</span></div>
+        <div class="xs">미리 분석해 두므로 사용자는 기다리지 않음</div>
+      </div>
+      <div class="b" style="margin-top:auto;padding-top:12px">체감 이득이 없는 곳에<br><span class="k">GPU 비용을 쓸 이유가 없다</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. DEPLOY / IAM / OPS / COST ============ -->
+<section class="slide" data-notes="(25초) 권한은 함수별 역할 두 개로 나누고 인라인 정책을 테이블과 작업 단위로 제한했습니다. 관리 API는 Cognito admin 그룹만 통과하고 게임 API 키는 해시만 저장합니다. 운영은 CloudWatch 로그와 직접 정의한 지표 네 개로 봅니다. 추론은 1건에 중앙값 0.28초이고, 최대 메모리를 3.9GB까지 써서 4096MB로 설정했습니다. 새 인스턴스의 첫 분석은 모델을 읽느라 최대 2.4분이 걸려 시연 전에 미리 깨워 둡니다. 12월 사용액은 0.64달러입니다.">
+  <div class="eyebrow">04 · 배포 · 권한 · 운영 · 비용</div>
+  <div class="title">최소 권한, 관찰 가능한 운영, 월 1달러 미만</div>
+  <div class="body grid2" style="grid-template-rows:1fr 1fr">
+    <div class="card">
+      <div class="ch"><i class="it" data-i="shield"></i><div class="h">권한 · 보안</div></div>
+      <div class="list">
+        <div class="li s">함수별 IAM 역할 2개, 테이블 · 작업 단위 인라인 정책</div>
+        <div class="li s">관리 API는 Cognito admin 그룹만, 게임 키는 SHA-256만 저장</div>
+        <div class="li s">S3 퍼블릭 차단 + CloudFront OAC, HTTPS 강제</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><i class="it" data-i="box"></i><div class="h">배포</div></div>
+      <div class="list">
+        <div class="li s">추론: GitHub → CodeBuild → ECR → Lambda 컨테이너</div>
+        <div class="li s">모델 1.1GB는 빌드 때 받아 sha256 검증, 없으면 경량 분류기로 대체</div>
+        <div class="li s">CRUD는 zip, 프론트는 S3 + CloudFront 무효화</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><i class="it" data-i="eye"></i><div class="h">운영 관찰 (실측)</div></div>
+      <div class="list">
+        <div class="li s">분석 1건 중앙값 <span class="k">0.28초</span> · p95 0.44초 (4,440건)</div>
+        <div class="li s">새 인스턴스 첫 분석은 모델 로딩으로 최대 2.4분 → 사전 워밍업</div>
+        <div class="li s">CloudWatch 로그 + 지표 4종 (성공 · 실패 · 지연 · 저신뢰)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><i class="it" data-i="coin"></i><div class="h">비용 · 용량</div></div>
+      <div class="list">
+        <div class="li s">12/1~13 사용액 <span class="k" data-count="0.64" data-dec="2" data-prefix="$">$0.64</span> (크레딧 차감)</div>
+        <div class="li s">최대 메모리 3.9GB 사용 → 4096MB로 설정</div>
+        <div class="li s">GPU 0 · 외부 LLM API 0 · DynamoDB 온디맨드</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. IMPLEMENTATION ============ -->
+<section class="slide" data-notes="(15초) 구현 결과입니다. 관리자 화면에서 대시보드, 목록, 상세 수정, 프로젝트 연동을 씁니다. API는 피드백 4개, 프로젝트 7개 메서드입니다. 데이터는 request_id로 멱등 처리하고, 개인정보는 마스킹해 저장하며, 동시 수정은 revision으로 막습니다.">
+  <div class="eyebrow">05 · 주요 구현 결과</div>
+  <div class="title">AI · API · 데이터 처리 · 관리 화면</div>
+  <div class="body row" style="gap:16px">
+    <div data-anim="left" style="width:500px;height:100%;border-radius:12px;overflow:hidden;background:#111827">
+      <img src="assets/ui_dashboard.png" style="width:100%;height:100%;object-fit:cover;object-position:left top;display:block" alt="AFTERPLAY 관리자 대시보드 화면">
+    </div>
+    <div class="col" style="flex:1;gap:10px">
+      <div class="card" style="flex:1;padding:12px 16px"><div class="ch"><i class="it sm" data-i="spark" data-t="green"></i><div class="h" style="font-size:16px">AI</div></div><div class="xs" style="margin-top:5px">e5-base 분류 + e5-small 키워드·요약·유사</div></div>
+      <div class="card" style="flex:1;padding:12px 16px"><div class="ch"><i class="it sm" data-i="route"></i><div class="h" style="font-size:16px">API</div></div><div class="xs" style="margin-top:5px">피드백 4개 + 프로젝트 7개 메서드</div></div>
+      <div class="card" style="flex:1;padding:12px 16px"><div class="ch"><i class="it sm" data-i="db" data-t="cyan"></i><div class="h" style="font-size:16px">데이터 처리</div></div><div class="xs" style="margin-top:5px">202 접수 → 스트림 분석 · 멱등 · 마스킹</div></div>
+      <div class="card" style="flex:1;padding:12px 16px"><div class="ch"><i class="it sm" data-i="home" data-t="purple"></i><div class="h" style="font-size:16px">관리 화면</div></div><div class="xs" style="margin-top:5px">대시보드 · 목록 · 상세 수정 · 프로젝트 연동</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. AI JOURNEY ============ -->
+<section class="slide" data-notes="(40초) AI는 측정하면서 바꿨습니다. 처음 쓴 Qwen 생성형 모델은 JSON 출력이 자주 깨져 요청의 22%가 실패했고 정확도는 31%였습니다. 분류는 생성이 아니라 판별 모델이 맞는 문제라 E5 임베딩으로 바꿨습니다. 고정 임베딩에 선형 분류기를 얹으면 학습 문장을 늘려도 70%대에서 멈췄고, 그래서 e5-base 전체를 파인튜닝해 85%까지 올렸습니다. 이 그래프는 모델을 고르는 데 쓴 같은 개발용 116문장 기준이고, 최종 성능은 별도 시험으로 말씀드리겠습니다.">
+  <div class="eyebrow">06 · AI 기능 개선 과정</div>
+  <div class="title">실패를 측정하며 모델을 바꿨습니다</div>
+  <div class="body row" style="gap:16px">
+    <div class="card" style="width:500px;padding:14px 16px">
+      <div class="ch"><i class="it sm" data-i="chart"></i><div class="h" style="font-size:16px">같은 개발용 시험지(TEST3, 116문장) 정확도</div></div>
+      <div class="chart" style="width:468px;height:300px;margin-top:6px" data-chart='{"type":"bar","labels":["① Qwen 생성형","② E5 최근접","③ E5 + TF-IDF","④ e5-base 파인튜닝"],"values":[31.0,54.3,69.8,85.3],"colors":["4A5671","4A5671","3A63B5","8DB4EE"],"max":100,"suffix":"%"}'></div>
+    </div>
+    <div class="col" style="flex:1;gap:10px">
+      <div class="card" style="flex:1;padding:14px 18px"><div class="ch"><i class="it sm n" data-t="red">1</i><div class="h" style="font-size:16px">생성형은 분류에 부적합</div></div><div class="xs" style="margin-top:6px">JSON이 깨져 요청 22% 실패 (HTTP 500)</div></div>
+      <div class="card" style="flex:1;padding:14px 18px"><div class="ch"><i class="it sm n">3</i><div class="h" style="font-size:16px">고정 임베딩의 한계</div></div><div class="xs" style="margin-top:6px">학습 문장 55→220개로 늘려도 72%에서 정체</div></div>
+      <div class="card" style="flex:1;padding:14px 18px"><div class="ch"><i class="it sm n" data-t="green">4</i><div class="h" style="font-size:16px">전체 파인튜닝</div></div><div class="xs" style="margin-top:6px">GPU 없이 CPU 25분 학습, 요청 실패율 22% → 0%</div></div>
+      <div class="xs" style="padding:0 4px">※ TEST3는 모델 선택용 개발 점수, 최종 성능은 08장</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. DEMO ============ -->
+<section class="slide" data-notes="(1분 30초, 실서비스 시연) 1) Cognito로 로그인합니다. 2) 정상 요청: 피드백 분석 화면에 문장을 넣고 제출하면 202로 접수되고 곧 결과 카드가 뜹니다. 유형, 신뢰도, 키워드, 요약, 근거를 보여줍니다. 3) 오류 요청: 빈 입력으로 제출하면 400 EMPTY_INPUT, curl로 잘못된 게임 키를 보내면 401 INVALID_GAME_KEY가 나옵니다. 4) 저장·조회: 목록에서 방금 항목을 열고 유형을 고치면 revision이 올라갑니다. 5) CloudWatch에서 같은 request_id 로그와 AnalysisSuccess 지표를 보여줍니다. 네트워크 문제 시 백업 영상으로 전환합니다.">
+  <div class="eyebrow">07 · 실제 서비스 시연</div>
+  <div class="title">입력부터 AI 결과, 저장·조회, 로그까지</div>
+  <div class="body col" style="gap:14px">
+    <div class="row" style="gap:12px;height:206px">
+      <div class="card" style="flex:1"><i class="it n">1</i><div class="h" style="margin-top:14px;font-size:17px">로그인</div><div class="xs" style="margin-top:6px">Cognito Hosted UI<br>admin 그룹 계정</div></div>
+      <div class="card" style="flex:1"><i class="it n" data-t="green">2</i><div class="h" style="margin-top:14px;font-size:17px">정상 요청</div><div class="xs" style="margin-top:6px">문장 제출 → <span class="k">202</span> 접수<br>→ 유형 · 신뢰도 · 키워드 · 요약 · 근거</div></div>
+      <div class="card" style="flex:1"><i class="it n" data-t="red">3</i><div class="h" style="margin-top:14px;font-size:17px">오류 요청</div><div class="xs" style="margin-top:6px">빈 입력 → <span class="k">400</span><br>EMPTY_INPUT<br>잘못된 게임 키 → <span class="k">401</span><br>INVALID_GAME_KEY</div></div>
+      <div class="card" style="flex:1"><i class="it n" data-t="purple">4</i><div class="h" style="margin-top:14px;font-size:17px">저장 · 조회</div><div class="xs" style="margin-top:6px">목록 → 상세 → 유형 수정<br>revision +1 (DynamoDB)</div></div>
+      <div class="card" style="flex:1"><i class="it n" data-t="amber">5</i><div class="h" style="margin-top:14px;font-size:17px">운영 증거</div><div class="xs" style="margin-top:6px">CloudWatch 로그<br>(같은 request_id)<br>AnalysisSuccess 지표</div></div>
+    </div>
+    <div class="row" style="gap:12px;flex:1">
+      <div class="inner" style="flex:1.4;padding:14px 16px">
+        <div class="ch"><i class="it sm" data-i="spark" data-t="green"></i><div class="h" style="font-size:15px">시연 입력 예시</div></div>
+        <div class="s" style="margin-top:8px;color:var(--text)">"보스 클리어했는데 다음 지역 문이 안 열림" → <span class="k" style="color:var(--bug)">버그 제보</span><br>빈 입력 · <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">X-Game-Key: wrong</span> → 오류 응답</div>
+      </div>
+      <div class="inner" style="flex:1;padding:14px 16px">
+        <div class="ch"><i class="it sm" data-i="info" data-t="amber"></i><div class="h" style="font-size:15px">시연 준비</div></div>
+        <div class="s" style="margin-top:8px;color:var(--text)">시작 전 워밍업 1회 (첫 분석 최대 2.4분)<br>장애 대비 3분 이내 백업 영상</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. QUALITY ============ -->
+<section class="slide" data-notes="(40초) 최종 성능은 사람이 직접 쓴 44문장으로, 모델과 설정을 고정한 뒤 한 번만 채점했습니다. 정확도 84.1%, Macro-F1 0.842로 목표 0.80을 넘었습니다. 다만 표본이 작아 95% 구간은 71~92%입니다. 같은 44문장을 배포된 Lambda에서 다시 돌려 같은 결과를 확인했습니다. 표본이 적은 걸 보완하려고, 문장 단어를 다른 유형 단어로 점점 바꾸는 시험도 했습니다. 바꿀수록 원래 답이 줄고, 원문이 모두 사라지면 10%로 우연 수준까지 떨어집니다. 일부 단어를 외워서 맞힌 점수가 아니라는 근거입니다.">
+  <div class="eyebrow">08 · AI 품질 평가</div>
+  <div class="title">최종: 사람이 쓴 44문장, 1회 채점</div>
+  <div class="body row" style="gap:16px">
+    <div class="card col" style="width:330px">
+      <div class="ch"><i class="it" data-i="check" data-t="green"></i><div class="h">TEST4 · 설정 고정 후 1회</div></div>
+      <div class="big" style="font-size:66px;margin-top:14px" data-count="84.1" data-dec="1" data-suffix="%">84.1%</div>
+      <div class="s" style="color:var(--text);margin-top:4px">정확도 37 / 44 · 95% 구간 71~92%</div>
+      <div class="inner" style="margin-top:auto;padding:12px 14px">
+        <div class="row" style="justify-content:space-between"><span class="s">Macro-F1</span><span class="k" style="font-size:16px;color:var(--praise)" data-count="0.842" data-dec="3">0.842</span></div>
+        <div class="row" style="justify-content:space-between;margin-top:5px"><span class="s">목표 (수행계획서)</span><span class="k" style="font-size:16px">0.80</span></div>
+        <div class="row" style="justify-content:space-between;margin-top:5px"><span class="s">AWS Lambda 재측정</span><span class="k" style="font-size:16px">84.1%</span></div>
+      </div>
+      <div class="xs" style="margin-top:10px">누수 방지: 학습 문장과 거의 같은 문장(코사인 ≥ 0.92)은 채점 전 제외</div>
+    </div>
+    <div class="card" style="flex:1;padding:16px 18px">
+      <div class="ch"><i class="it" data-i="shuffle" data-t="cyan"></i><div><div class="h" style="font-size:16px">검증 보강: 단어를 다른 유형 단어로 바꾸면?</div><div class="xs">TEST4 44문장 × 5단계 × 20회 = Lambda 4,444회</div></div></div>
+      <div class="chart" style="width:466px;height:236px;margin-top:8px" data-chart='{"type":"line","labels":["0%","30%","50%","70%","90%","100%"],"series":[{"name":"원래 정답 유지","values":[84.1,61.1,45.9,25.8,13.9,10.3],"color":"8DB4EE"},{"name":"섞은 쪽 유형으로 이동","values":[0,22.4,36.1,56.0,69.1,71.7],"color":"62C19B"}],"max":100,"suffix":"%","xTitle":"바꾼 단어 비율"}'></div>
+      <div class="s" style="margin-top:4px">원문이 모두 사라지면 <span class="k">10%</span> ≈ 우연 수준(약 9%) → 내용을 읽고 판단</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. RESULTS & LIMITS ============ -->
+<section class="slide" data-notes="(20초) 핵심 기능은 모두 AWS에 배포되어 동작하고, 분류는 목표를 넘었습니다. 다만 신뢰구간 하한이 목표보다 낮아서 확정이라고는 말하지 않습니다. 한계는 평가 표본이 작고 학습 데이터 대부분이 AI 생성이라는 점, 노이즈에 민감하고 의미 없는 문장에도 신뢰도가 높게 나오는 점, 새 인스턴스의 첫 분석이 느린 점입니다.">
+  <div class="eyebrow">09 · 최종 성과와 한계</div>
+  <div class="title">달성한 것, 남은 것</div>
+  <div class="body grid2">
+    <div class="card" data-anim="left">
+      <div class="ch"><i class="it" data-i="check" data-t="green"></i><div class="h">성과</div></div>
+      <div class="list" style="gap:20px;margin-top:22px">
+        <div class="li"><div><div class="b k" style="font-weight:700">핵심 기능 전부 AWS 배포 · 실제 동작</div><div class="xs">분류 · 요약 · 유사 제보 · 프로젝트 연동 API</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">Macro-F1 0.842 ≥ 목표 0.80</div><div class="xs">95% 하한(71%)은 목표 미만 → 확정이라 말하지 않음</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">요청 실패율 22% → 0%</div><div class="xs">4,444회 호출 실패 0건, 1.4분 처리</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">GPU 없이 12월 사용액 $0.64</div><div class="xs">이벤트 기반 추론 + Lambda 병렬 처리</div></div></div>
+      </div>
+    </div>
+    <div class="card" data-anim="right">
+      <div class="ch"><i class="it" data-i="warning" data-t="amber"></i><div class="h">한계 → 개선 방향</div></div>
+      <div class="list" style="gap:20px;margin-top:22px">
+        <div class="li"><div><div class="b k" style="font-weight:700">평가 44문장, 학습 데이터 대부분 AI 생성</div><div class="xs">→ 실제 유저 피드백으로 평가·학습 확장</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">의미 없는 문장에도 신뢰도가 높음</div><div class="xs">→ '검토 필요' 기준 보강</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">새 인스턴스 첫 분석 최대 2.4분</div><div class="xs">→ 예약 워밍업 또는 프로비저닝된 동시성</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">감정 분류 제외, 알람·예산 알림 미설정</div><div class="xs">→ 확장 기능, CloudWatch 알람과 예산 추가</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. TEAM ============ -->
+<section class="slide" data-notes="(15초) 한솔은 AWS 아키텍처와 배포, 백엔드 API, 프로젝트 연동, Lambda 실측 평가를 맡았고, 가영은 AI 모델 실험과 파인튜닝, 평가 설계, 분석 엔진과 프론트엔드 UI를 맡았습니다. 감사합니다.">
+  <div class="eyebrow">10 · 팀원별 기여</div>
+  <div class="title">누가 무엇을 만들었나</div>
+  <div class="body grid2">
+    <div class="card" data-anim="left">
+      <div class="ch"><i class="it n" style="width:44px;height:44px;border-radius:22px;font-size:15px">한솔</i><div><div class="h">손한솔</div><div class="xs">클라우드 · 백엔드</div></div></div>
+      <div class="list" style="gap:22px;margin-top:24px">
+        <div class="li"><div><div class="b k" style="font-weight:700">AWS 아키텍처 설계와 전체 배포</div><div class="xs">API Gateway · Lambda · DynamoDB · Cognito · CodeBuild/ECR · CloudFront</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">백엔드 API와 비동기 분석 파이프라인</div><div class="xs">조회·수정, 202 접수 → 스트림 처리, 프로젝트 연동·키 관리</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">추론 인프라 결정과 Lambda 실측 평가</div><div class="xs">CPU/GPU 비용 판단, TEST2·3 측정, 단어 교체 시험 4,444회</div></div></div>
+      </div>
+    </div>
+    <div class="card" data-anim="right">
+      <div class="ch"><i class="it n" data-t="green" style="width:44px;height:44px;border-radius:22px;font-size:15px">가영</i><div><div class="h">임가영</div><div class="xs">AI · 평가 · 프론트엔드</div></div></div>
+      <div class="list" style="gap:22px;margin-top:24px">
+        <div class="li"><div><div class="b k" style="font-weight:700">분류 모델 실험과 파인튜닝</div><div class="xs">E5 비교 → e5-base 파인튜닝, 양자화 4종 비교 후 fp32 선택</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">평가 설계와 데이터셋</div><div class="xs">TEST2~4, 누수 방지 규칙, 1회 채점 · 신뢰구간</div></div></div>
+        <div class="li"><div><div class="b k" style="font-weight:700">분석 엔진과 관리 화면 UI</div><div class="xs">키워드·요약·근거·유사 제보, 프론트엔드 디자인</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A. EVAL PROTOCOL ============ -->
+<section class="slide" data-notes="(질문 대비) 평가 데이터 구성과 용도입니다. 시험지는 확정 전에 보지 않고, 점수를 보고 설정을 바꾸지 않았으며, 서로 다른 셋의 점수를 한 그래프에 놓지 않았습니다.">
+  <div class="eyebrow">부록 A · 평가 프로토콜</div>
+  <div class="title">시험지는 섞지 않고, 최종 셋은 한 번만</div>
+  <div class="body col" style="gap:14px">
+    <div class="card" style="padding:10px 12px">
+      <table class="tb">
+        <tr><th style="width:170px">데이터</th><th style="width:96px">문장 수</th><th style="width:190px">출처</th><th>용도</th></tr>
+        <tr><td>대표 / Validation</td><td>100 / 60</td><td>팀 작성</td><td>초기 설계 · 모의고사 (재사용으로 부풀려짐)</td></tr>
+        <tr><td>VAL2 / TEST2</td><td>60 / 60</td><td>GPT</td><td>독립 확인 후 학습에 편입 (소진)</td></tr>
+        <tr><td>TEST3</td><td>116</td><td>GPT + Claude 페르소나</td><td>모델 비교·선택 (개발용), 이후 학습에 포함</td></tr>
+        <tr><td>Train</td><td>392</td><td>GPT</td><td>파인튜닝 학습, TEST3와 유사한 8개 제거</td></tr>
+        <tr><td class="k">TEST4</td><td class="k">44</td><td class="k">사람이 직접 작성</td><td class="k">최종 1회 채점, 학습과 유사한 2개 채점 전 제외</td></tr>
+      </table>
+    </div>
+    <div class="inner row" style="padding:12px 16px;gap:12px;align-items:center">
+      <i class="it sm" data-i="info"></i>
+      <div class="s" style="color:var(--text)">'검토 필요' 기준(신뢰도 0.70 미만)도 TEST4 전에 고정 · 오답 7개 대부분은 레이블 경계가 모호한 문장</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B. DECISIONS ============ -->
+<section class="slide" data-notes="(질문 대비) 기술적 결정과 수치 근거입니다.">
+  <div class="eyebrow">부록 B · 기술적 결정과 근거</div>
+  <div class="title">결정마다 수치로 근거를 남겼습니다</div>
+  <div class="body">
+    <div class="card" style="padding:10px 12px">
+      <table class="tb">
+        <tr><th style="width:210px">결정</th><th>근거</th></tr>
+        <tr><td>Qwen 생성형 폐기</td><td>JSON이 깨지면 요청 실패(22%), 4유형 정확도 31%</td></tr>
+        <tr><td>고정 임베딩 대신 전체 파인튜닝</td><td>학습 문장 55→220개 증량 시 59.8→72.4%에서 포화, 같은 데이터로 e5-base 85.3%</td></tr>
+        <tr><td>INT8 대신 fp32</td><td>INT8은 2.5~3점 하락, 함께 처리하는 문장에 따라 6~7문장 예측이 바뀜</td></tr>
+        <tr><td>Lambda GPU 대신 CPU</td><td>GPU 할당량 미처리 · 이벤트 기반 1회 추론 · 4,440건 1.4분 병렬 처리 · 1,000건당 $0.025</td></tr>
+        <tr><td>비동기 분석 (Streams)</td><td>첫 분석 최대 2.4분 → API Gateway 29초 제한과 분리, 202로 즉시 응답</td></tr>
+        <tr><td>유사 제보 임계값 0.88</td><td>서로 다른 제보 20쌍이 0.80 초과 → 상향, 같은 주제 24/26 검출 · 오탐 8/20</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="notes" id="notes" aria-live="polite"></div>
+<nav class="hud" id="hud" aria-label="발표 조작">
+  <button id="prev" aria-label="이전 슬라이드">↑</button>
+  <span class="count" id="count">1 / 1</span>
+  <button id="next" aria-label="다음 슬라이드">↓</button>
+  <button id="notesBtn" aria-pressed="false" title="발표자 노트 (N)">노트</button>
+  <button id="fs" title="전체 화면 (F)">⛶</button>
+</nav>
+<script>
+// ---- icons: <i class="it" data-i="name"> and <svg data-i="name"> get a stroke icon (same set as the frontend) ----
+(()=>{const P={warning:'<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17h.01"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 6a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/>',
+bug:'<path d="M8 8a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0V8ZM9 4l-2-2M15 4l2-2M4 9h4M16 9h4M4 15h4M16 15h4M7 20l2-3M17 20l-2-3"/>',tag:'<path d="M11 3H3v8l10 10 8-8L11 3Z"/><circle cx="7" cy="7" r="1"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',link:'<path d="M9 15l6-6M8 17H6a4 4 0 0 1 0-8h4M14 7h4a4 4 0 0 1 0 8h-4"/>',
+monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',gamepad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M17.5 14h.01"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.5 3.5 0 0 0 7 18Z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>',lambda:'<path d="M6 4h3l9 16M12.5 11 7 20"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+box:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6l2-8Z"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
+shield:'<path d="M12 2 21 6v7c0 6-9 9-9 9s-9-3-9-9V6l9-4Z"/><path d="m8 12 3 3 5-5"/>',spark:'<path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/>',
+home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',chart:'<path d="M4 20V12M9 20V7M14 20V14M19 20V4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/>',
+check:'<path d="m4 12 5 5L20 6"/>',shuffle:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.info}</svg>`;
+document.querySelectorAll('i.it[data-i]').forEach(el=>el.innerHTML=svg(el.dataset.i));
+document.querySelectorAll('svg[data-i]').forEach(el=>{const t=document.createElement('template');t.innerHTML=svg(el.dataset.i);const s=t.content.firstChild;s.setAttribute('style',el.getAttribute('style')||'');el.replaceWith(s)});})();
+
+// ---- charts (.chart[data-chart]): inline SVG with parts that animate when the slide comes into view ----
+document.querySelectorAll('.chart[data-chart]').forEach(el=>{
+  const c=JSON.parse(el.dataset.chart),W=el.clientWidth,H=el.clientHeight,pl=40,pr=12,pt=16,pb=c.xTitle?46:40,iw=W-pl-pr,ih=H-pt-pb;
+  const y=v=>pt+ih-(v/c.max)*ih;let s=`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible">`;
+  for(let g=0;g<=c.max;g+=25)s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(g)}" y2="${y(g)}" stroke="#1e2a40"/><text x="${pl-6}" y="${y(g)+4}" fill="#8391ab" font-size="11" text-anchor="end">${g}%</text>`;
+  if(c.type==='bar'){const n=c.values.length,bw=iw/n*0.56;c.values.forEach((v,i)=>{const cx=pl+iw/n*(i+.5);
+    s+=`<rect class="bar" style="--i:${i}" x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${pt+ih-y(v)}" rx="4" fill="#${c.colors[i]}"/><text class="val" style="--i:${i}" data-count="${v}" data-dec="1" data-suffix="${c.suffix}" x="${cx}" y="${y(v)-6}" fill="#eef3ff" font-size="13" font-weight="700" text-anchor="middle">${v}${c.suffix}</text><text x="${cx}" y="${pt+ih+18}" fill="#b7c2d9" font-size="12" text-anchor="middle">${c.labels[i]}</text>`})}
+  else{const n=c.labels.length,x=i=>pl+iw*i/(n-1);c.labels.forEach((l,i)=>s+=`<text x="${x(i)}" y="${pt+ih+17}" fill="#b7c2d9" font-size="12" text-anchor="middle">${l}</text>`);
+    c.series.forEach(se=>{s+=`<polyline class="ln" pathLength="1" fill="none" stroke="#${se.color}" stroke-width="3" stroke-linejoin="round" points="${se.values.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+      se.values.forEach((v,i)=>s+=`<circle class="pt" style="--i:${i}" cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#${se.color}"/><text class="pl" style="--i:${i}" x="${x(i)}" y="${y(v)-8}" fill="#${se.color}" font-size="11" font-weight="700" text-anchor="middle">${Math.round(v)}</text>`)});
+    if(c.xTitle)s+=`<text x="${pl+iw/2}" y="${H-6}" fill="#8391ab" font-size="11" text-anchor="middle">${c.xTitle}</text>`;
+    c.series.forEach((se,i)=>s+=`<rect x="${W-160}" y="${4+i*16}" width="10" height="3" fill="#${se.color}"/><text x="${W-146}" y="${9+i*16}" fill="#b7c2d9" font-size="11">${se.name}</text>`)}
+  el.innerHTML=s+'</svg>';
+});
+
+// ---- scroll deck ----
+(()=>{
+  const W=960,H=540,root=document.documentElement,body=document.body,$=id=>document.getElementById(id);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides=[...document.querySelectorAll('section.slide')];
+  const pages=slides.map(sl=>{const p=document.createElement('div'),d=document.createElement('div');p.className='page';d.className='slot';sl.before(p);p.appendChild(d);d.appendChild(sl);return p});
+
+  // 1) tag the blocks of each slide to reveal one after another
+  const hasBg=el=>{const c=getComputedStyle(el);return c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='transparent'};
+  const ownText=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  const blocks=root=>{const out=[];[...root.children].forEach(el=>{
+    if(el.classList.contains('glow')||el.matches('svg.arrows,script'))return;
+    if(el.tagName==='TABLE'){out.push(...el.rows);return}
+    if(el.matches('.card,.inner,.pill,.chart,img,svg,[data-anim],[data-count]')||hasBg(el)||ownText(el)||!el.children.length)out.push(el);
+    else out.push(...blocks(el));});return out};
+  slides.forEach(sl=>{
+    let list=blocks(sl);
+    if(sl.dataset.order==='x'){const r=e=>e.getBoundingClientRect();list.sort((a,b)=>(r(a).left-r(b).left)||(r(a).top-r(b).top))}
+    list.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',Math.min(i*0.07,1.3)+0.05+'s')});
+  });
+
+  // 2) arrows extend from their start point, in data-flow order
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('svg.arrows').forEach(svg=>{
+    const defs=document.createElementNS(NS,'defs');svg.prepend(defs);
+    [...svg.querySelectorAll('line')].forEach(l=>{
+      const col=l.getAttribute('stroke'),id='ah'+col.replace('#','');
+      if(!defs.querySelector('#'+id))defs.insertAdjacentHTML('beforeend',`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`);
+      if(l.dataset.head==='end')l.setAttribute('marker-end',`url(#${id})`);
+      l._end=[+l.getAttribute('x2'),+l.getAttribute('y2')];
+    });
+    // repeating data flow: small packets ride the arrows stage by stage (request → API → Lambda → DynamoDB → Streams)
+    const CYCLE=4.6,TRAVEL=1.15,g=document.createElementNS(NS,'g');g.setAttribute('class','pkts');svg.appendChild(g);
+    [...svg.querySelectorAll('line[data-flow]')].forEach(l=>{
+      const [x1,y1,x2,y2]=['x1','y1','x2','y2'].map(a=>+l.getAttribute(a)),col=l.getAttribute('stroke');
+      const st=+l.dataset.flow*1.0+(+l.dataset.lag||0),a=st/CYCLE,b=(st+TRAVEL)/CYCLE,e=0.03;
+      const kt=`0;${a.toFixed(3)};${b.toFixed(3)};1`,ko=`0;${a.toFixed(3)};${(a+e).toFixed(3)};${(b-e).toFixed(3)};${b.toFixed(3)};1`;
+      const dot=(r,op,fill)=>`<circle r="${r}" fill="${fill}" opacity="0"><animate attributeName="cx" dur="${CYCLE}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1" values="${x1};${x1};${x2};${x2}"/><animate attributeName="cy" dur="${CYCLE}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1" values="${y1};${y1};${y2};${y2}"/><animate attributeName="opacity" dur="${CYCLE}s" repeatCount="indefinite" keyTimes="${ko}" values="0;0;${op};${op};0;0"/></circle>`;
+      g.insertAdjacentHTML('beforeend',dot(7,0.35,col)+dot(3,1,'#f2f7ff'));
+    });
+  });
+  const arrows=(sl,on)=>{const ls=[...sl.querySelectorAll('svg.arrows line')].sort((a,b)=>a.getAttribute('x1')-b.getAttribute('x1'));
+    ls.forEach((l,i)=>{const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),[x2,y2]=l._end;cancelAnimationFrame(l._raf);clearTimeout(l._t);
+      if(!on||reduce){l.setAttribute('x2',on?x2:x1);l.setAttribute('y2',on?y2:y1);l.style.opacity=on?1:0;return}
+      l.setAttribute('x2',x1);l.setAttribute('y2',y1);l.style.opacity=0;
+      l._t=setTimeout(()=>{const t0=performance.now();l.style.opacity=1;const step=t=>{const k=Math.min(1,(t-t0)/550),e=1-Math.pow(1-k,3);
+        l.setAttribute('x2',x1+(x2-x1)*e);l.setAttribute('y2',y1+(y2-y1)*e);if(k<1)l._raf=requestAnimationFrame(step)};l._raf=requestAnimationFrame(step);
+        l._t=setTimeout(()=>{cancelAnimationFrame(l._raf);l.setAttribute('x2',x2);l.setAttribute('y2',y2)},650)},450+i*130)});};
+
+  // 3) numbers count up
+  const fmt=(el,v)=>(el.dataset.prefix||'')+v.toFixed(+el.dataset.dec||0)+(el.dataset.suffix||'');
+  const counts=(sl,on)=>sl.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;cancelAnimationFrame(el._raf);clearTimeout(el._t);
+    if(!on||reduce){el.textContent=fmt(el,on?to:0);if(reduce)el.textContent=fmt(el,to);return}
+    el.textContent=fmt(el,0);const delay=(parseFloat(getComputedStyle(el).transitionDelay)||0)*1000+250;
+    el._t=setTimeout(()=>{const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=fmt(el,to*e);if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step);
+      el._t=setTimeout(()=>{cancelAnimationFrame(el._raf);el.textContent=fmt(el,to)},1300)},delay)});  // the timeout guarantees the final value even when frames are paused (hidden tab)
+
+  // 4) enter / leave
+  let idx=0;
+  const enter=i=>{const sl=slides[i];if(!sl.classList.contains('in')){sl.classList.add('in');arrows(sl,true);counts(sl,true)}
+    idx=i;$('count').textContent=`${i+1} / ${slides.length}`;$('notes').textContent=sl.dataset.notes||'(노트 없음)';
+    if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1))};
+  const leave=i=>{const sl=slides[i];if(sl.classList.contains('in')){sl.classList.remove('in');arrows(sl,false);counts(sl,false)}};
+  slides.forEach(sl=>{arrows(sl,false);counts(sl,false)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const i=pages.indexOf(e.target);
+    if(e.intersectionRatio>=0.55)enter(i);else if(e.intersectionRatio<0.12)leave(i)}),{threshold:[0,0.12,0.55,1]});
+  pages.forEach(p=>io.observe(p));
+
+  // 5) fit each slide to the screen
+  function layout(){
+    const narrow=innerWidth<720||innerHeight>innerWidth*1.1;root.classList.toggle('narrow',narrow);
+    const s=narrow?(innerWidth-12)/W:Math.min(innerWidth/W,innerHeight/H);
+    pages.forEach(p=>{const d=p.firstChild;d.style.width=W*s+'px';d.style.height=H*s+'px';d.firstChild.style.transform=`scale(${s})`});
+  }
+  layout();addEventListener('resize',layout);
+
+  // 6) keys, buttons, notes, full screen
+  const go=i=>pages[Math.max(0,Math.min(pages.length-1,i))].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  const toggleFs=()=>document.fullscreenElement?document.exitFullscreen():root.requestFullscreen?.();
+  $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);$('fs').onclick=toggleFs;
+  $('notesBtn').onclick=()=>{body.classList.toggle('show-notes');$('notesBtn').setAttribute('aria-pressed',String(body.classList.contains('show-notes')))};
+  document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+    if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(idx+1)}
+    else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(idx-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(pages.length-1)}
+    else if(k==='f'||k==='F')toggleFs();else if(k==='n'||k==='N')$('notesBtn').click()});
+  let t;const wake=()=>{body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{if(document.fullscreenElement)body.classList.add('idle')},2200)};
+  ['mousemove','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,wake,{passive:true}));
+  document.addEventListener('fullscreenchange',()=>{wake();layout();go(idx)});
+  addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+  const start=Math.min((parseInt(location.hash.slice(1))||1)-1,pages.length-1);if(start>0){root.style.scrollBehavior='auto';pages[start].scrollIntoView({block:'center'});requestAnimationFrame(()=>root.style.scrollBehavior='')}
+})();
+</script>
+</body>
+</html>
