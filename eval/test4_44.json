@@ -1,0 +1,266 @@
+[
+ {
+  "test_id": "TG-01",
+  "text": "아니 장갑꼈는데 왜 갑자기 손이 대왕만해짐ㅋㅋㅋㅋㅋㅋ;;",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-02",
+  "text": "조작감 좀 불편한데... 던전 돌때마다, 매 WAVE마다 모든 캐릭터 스킬을 지정해야되는 부분임?",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-03",
+  "text": "성우 덕후들한테 이보다 좋은 게임은 없을",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-04",
+  "text": "이 게임의 움직임/게임플레이는 유연함과는 정반대야. 일부러 둔하게 만든 거지.",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-05",
+  "text": "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 아니 캐릭터가 비둘기 타고 같이 날아가는데 이거 맞음??? 아 녹화했어야 됐는데 처웃기네 진",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-06",
+  "text": "약점 파악 기능좀 개선해주세요 이거 뭐 도무지 이해하기가 어렵",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-07",
+  "text": "유저들끼리 세계관 가지고 노는게 장점인 게임. 주제 몇개 던져놓으면 유저들이 알아서 너무 잘 놀",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-08",
+  "text": "님들 제일 인기 많은 NPC 뭐일거라고 생각함",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-10",
+  "text": "생존게임인데 왜 침대에 눕는 애니메이션이 없냐고요... 이젠 좀 만들어줘라",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-11",
+  "text": "인트로 이렇게 연출하는 게임 처음임 진심 게임 틀자마자 소름 돋앗삼",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-12",
+  "text": "이거 사운드트랙 따로 앨범 내주면안되니ㅏ",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-13",
+  "text": "전차 탑승했는데 그냥 플레이어가 전차를 머리에 쓰고 두발로 뛰어가는데",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-14",
+  "text": "음악 구매하는 상점에서도 미리듣기 할 수 있게 해주세요 진심 불편함 이거 뭐 유튜브 가서 노래를 미리 듣고 오라는건가요",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-15",
+  "text": "이 사람은 게임으로 예술을 함. 아트워크 퀄리티 레전",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-16",
+  "text": "탈퇴 어케해요?",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-17",
+  "text": "이거 바다에 선원이 그냥 떠있어야 하는것 같은데 ㅋㅋ 왜 다같이 승천함?? 나만이래?",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-18",
+  "text": "DLC 진짜 쩔긴 한데, 왜 그렇게 들어가기 어렵게 만들었는지 모르겠어 NPC한테 말 걸면 바로 들어갈 수 있게 했으면 좋았을 텐데.",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-19",
+  "text": "많은 적들과의 전투에서 더 전략적으로 해야 하는데, 난 그게 좋더라. 히트박스도 인상적이고, 2011년 게임 치고는 엄청 정확해. 캐릭터 움직임도 엄청 부드럽고.",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-20",
+  "text": "이거 15세임?? 이게 어떻게 청불이 아닌거",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-21",
+  "text": "갑자기 낌낌낌낌....낌낌 이지랄 이거 뭔가 번역 이상하게 된듯?",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-22",
+  "text": "자동전투 도대체 언제 해줄건데 이것도 없으면 게임이 아니잖아;",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-23",
+  "text": "ㅋㅋ진짜 정신나간 겜. 근데 이 극한의 똥맛을 잊지 못해 항상 돌고돌아 여기로 다시 옴",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-24",
+  "text": "이거 무검열판 어디서 다운로드 받음?",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-25",
+  "text": "엥 뽑기 했는데 왜 카드 강화가 안되는 거?? 내 뽑기!!!!!",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-26",
+  "text": "일러스트 모아볼수있게하면 안되나",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-27",
+  "text": "이 모든 경우의 수를 다 센거임?? 진심 이렇게 디테일에 집착한 게임은 처음임",
+  "expected_category": "praise",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-28",
+  "text": "이거 스팀에 언제 나오나요 정식출시를 기다린지 어언 2년...",
+  "expected_category": "other",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-29",
+  "text": "ㅋㅋ 이거 맞나 선수들끼리 넘어지고 일어날때 서로 얼굴 붙잡고 일어나는데 뭔가 물리엔진 삑사리 난듯",
+  "expected_category": "bug_report",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TG-30",
+  "text": "엔딩 스토리 다시 볼 수 있게 하는 기능 없ㅇ음???? 왜??????????",
+  "expected_category": "feature_request",
+  "author": "gayoung"
+ },
+ {
+  "test_id": "TH-01",
+  "text": "E스킬 누르면 공격이 두번 나가야 되는데, 첫번째 공격은 딜이 들어가는것 같거든요 근데 두번째거가 씹히는듯요",
+  "expected_category": "bug_report",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-02",
+  "text": "루프 구조면 처음에 나오는 인트로는 스킵할 수 있게 해주세요 시간낭비 진심... 하",
+  "expected_category": "feature_request",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-03",
+  "text": "보스전 브금 GOAT 진심 브금 맛집이란 말이 그냥 나온게 아니라니까",
+  "expected_category": "praise",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-04",
+  "text": "블랙프라이데이 세일 언제하냐요",
+  "expected_category": "other",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-05",
+  "text": "엥 상자깡 했는데 아이템이 안들어옴; 빨리 고쳐주세요;;",
+  "expected_category": "bug_report",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-06",
+  "text": "이거 장비창 한 칸에 같은 아이템 9999개까지 할 수 있게 해주면 안되나요?",
+  "expected_category": "feature_request",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-07",
+  "text": "애니메이션 퀄리티 무슨 일; 인디게임 맞음??",
+  "expected_category": "praise",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-08",
+  "text": "두 번째 보스전 공략 제발. 지금 리트만 25번째임",
+  "expected_category": "other",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-09",
+  "text": "성우 보이스가 자꾸 끊겨요. 몰입 끊김",
+  "expected_category": "bug_report",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-10",
+  "text": "스킬이 두개만 있는게 좀 아쉬움. 금방질려요",
+  "expected_category": "feature_request",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-12",
+  "text": "이 게임 30%이상 세일한 적도 있음? 뭔가 할인율이 높지 않아보여서",
+  "expected_category": "other",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-13",
+  "text": "아니 나 시비 안털었는데 갑자기 NPC가 선공들어옴 이거 원래 총 안쏘면 선공 뜨면 안되는거 아님?",
+  "expected_category": "bug_report",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-14",
+  "text": "이거 스킨 색 별로 그냥 뽑아주면 안되나",
+  "expected_category": "feature_request",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-15",
+  "text": "하 이 맛이라니까. 스토리 맛집 진심 이래서 내가 끊을 수가 없어",
+  "expected_category": "praise",
+  "author": "hansol"
+ },
+ {
+  "test_id": "TH-16",
+  "text": "난 이게임이 홍보하는 방식이 잘못되었다고 생각함... 너무 자기들끼리만 노는 느낌?? 이러니까 뉴비가 없지",
+  "expected_category": "other",
+  "author": "hansol"
+ }
+]

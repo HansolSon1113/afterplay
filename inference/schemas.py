@@ -9,7 +9,7 @@ from pydantic import (
     field_validator,
 )
 
-from config import MAX_INPUT_LENGTH, MAX_KEYWORDS
+from config import MAX_INPUT_LENGTH
 
 
 Category = Literal[
@@ -18,13 +18,6 @@ Category = Literal[
     "praise",
     "other",
 ]
-
-Sentiment = Literal[
-    "negative",
-    "neutral",
-    "positive",
-]
-
 
 class AnalysisRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -52,32 +45,6 @@ class AnalysisRequest(BaseModel):
             raise ValueError("Input must not be empty")
 
         return value
-
-
-class LLMOutput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    category: Category
-
-    summary: str = Field(
-        min_length=1,
-        max_length=500,
-    )
-
-    keywords: list[str] = Field(
-        max_length=MAX_KEYWORDS,
-    )
-
-    evidence: str = Field(max_length=2000)
-
-
-class SentimentOutput(BaseModel):
-    sentiment: Sentiment
-
-    sentiment_confidence: float = Field(
-        ge=0.0,
-        le=1.0,
-    )
 
 
 class SimilarFeedback(BaseModel):

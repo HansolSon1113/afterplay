@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--tag", default=time.strftime("%Y%m%d_%H%M"))
     ap.add_argument("--no-warmup", action="store_true")
+    ap.add_argument("--data", default="validation_60.json", help="json in eval/ (or a path): list of {test_id,text,expected_category}")
     a = ap.parse_args()
     if not (a.fn or a.url or a.mock):
         ap.error("choose --lambda, --url or --mock")
@@ -83,7 +84,8 @@ def main():
             return 200, {"category": "other", "needs_review": True, "model_version": "mock", "latency_ms": 0}
         return call_lambda(a.fn, a.region, text) if a.fn else call_url(a.url, a.token, text)
 
-    items = json.load(open(os.path.join(HERE, "validation_60.json"), encoding="utf-8"))
+    dp = a.data if os.path.isabs(a.data) or os.path.exists(a.data) else os.path.join(HERE, a.data)
+    items = json.load(open(dp, encoding="utf-8"))
     if not a.no_warmup and not a.mock:
         t = time.time(); s, _ = invoke("워밍업 요청입니다. 점수에 포함하지 않습니다.")
         print(f"warm-up: HTTP {s}, {time.time()-t:.1f}s (cold start included, excluded from scores)")
@@ -97,13 +99,13 @@ def main():
                      "model_version": (body or {}).get("model_version"),
                      "server_latency_ms": (body or {}).get("latency_ms"), "wall_ms": wall,
                      "error": (body or {}).get("error")})
-        print(f"[{i:02d}/60] {it['test_id']} exp={it['expected_category']:<16} pred={pred} ({wall} ms)")
+        print(f"[{i:02d}/{len(items)}] {it['test_id']} exp={it['expected_category']:<16} pred={pred} ({wall} ms)")
 
     ok = [r for r in rows if r["predicted"]]
     acc = sum(r["predicted"] == r["expected"] for r in rows) / len(rows)
     per, macro, cm = f1_table(rows)
     walls = sorted(r["wall_ms"] for r in rows)
-    summary = {"tag": a.tag, "n": len(rows), "failed_requests": len(rows) - len(ok),
+    summary = {"tag": a.tag, "n": len(rows), "data": os.path.basename(dp), "failed_requests": len(rows) - len(ok),
                "accuracy": round(acc, 4), "macro_f1": round(macro, 4), "per_class": per,
                "needs_review_rate": round(sum(bool(r["needs_review"]) for r in ok) / max(1, len(ok)), 3),
                "latency_ms": {"median": walls[len(walls)//2], "p95": walls[int(len(walls)*0.95)-1], "max": walls[-1]},

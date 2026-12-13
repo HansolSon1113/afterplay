@@ -9,13 +9,6 @@ CATEGORIES = {
     "other",
 }
 
-SENTIMENTS = {
-    "negative",
-    "neutral",
-    "positive",
-}
-
-
 def validate_request_id(value: str) -> str:
     parsed = UUID(value)
 
@@ -29,7 +22,6 @@ def validate_request_id(value: str) -> str:
 
 def validate_filters(params: dict) -> dict:
     category = params.get("category")
-    sentiment = params.get("sentiment")
     keyword = params.get("keyword")
     needs_review = params.get("needs_review")
     cursor = params.get("cursor")
@@ -44,9 +36,6 @@ def validate_filters(params: dict) -> dict:
 
     if category and category not in CATEGORIES:
         raise ValueError("Invalid category")
-
-    if sentiment and sentiment not in SENTIMENTS:
-        raise ValueError("Invalid sentiment")
 
     if sort not in {"asc", "desc"}:
         raise ValueError("Invalid sort")
@@ -67,7 +56,6 @@ def validate_filters(params: dict) -> dict:
 
     filters = {
         "category": category,
-        "sentiment": sentiment,
         "keyword": keyword,
         "needs_review": needs_review,
         "cursor": cursor,
@@ -91,7 +79,6 @@ def validate_filters(params: dict) -> dict:
 def validate_update(body: dict) -> dict:
     allowed = {
         "category",
-        "sentiment",
         "needs_review",
         "revision",
     }
@@ -113,12 +100,6 @@ def validate_update(body: dict) -> dict:
             raise ValueError("Invalid category")
 
         updates["category"] = body["category"]
-
-    if "sentiment" in body:
-        if body["sentiment"] not in SENTIMENTS:
-            raise ValueError("Invalid sentiment")
-
-        updates["sentiment"] = body["sentiment"]
 
     if "needs_review" in body:
         if type(body["needs_review"]) is not bool:

@@ -121,6 +121,7 @@ def public_detail(item):
             "input_hash",
             "created_sort_key",
             "project_id",
+            "embedding_b64",
         }
     }
 
@@ -198,7 +199,6 @@ def lambda_handler(event, context):
                     "request_id": request_id,
                     "status": "updated",
                     "category": result["category"],
-                    "sentiment": result["sentiment"],
                     "needs_review": (
                         result["needs_review"]
                     ),

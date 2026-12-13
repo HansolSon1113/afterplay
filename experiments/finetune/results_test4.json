@@ -1,0 +1,135 @@
+{
+ "n": 44,
+ "excluded": [
+  "TG-09",
+  "TH-11"
+ ],
+ "FINAL fine-tuned e5-base": {
+  "accuracy": 0.8409090909090909,
+  "ci95": [
+   0.706,
+   0.921
+  ],
+  "macro_f1": 0.8424228675136116,
+  "per_class_f1": [
+   0.842,
+   0.828,
+   0.9,
+   0.8
+  ],
+  "confusion": [
+   [
+    8,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    12,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    9,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    8
+   ]
+  ],
+  "needs_review_rate": 0.11363636363636363,
+  "errors_flagged": 2,
+  "errors": 7,
+  "unflagged_accuracy": 0.8717948717948718
+ },
+ "wrong_final": [
+  {
+   "id": "TG-04",
+   "expected": "other",
+   "predicted": "praise",
+   "text": "이 게임의 움직임/게임플레이는 유연함과는 정반대야. 일부러 둔하게 만든 거지."
+  },
+  {
+   "id": "TG-12",
+   "expected": "other",
+   "predicted": "feature_request",
+   "text": "이거 사운드트랙 따로 앨범 내주면안되니ㅏ"
+  },
+  {
+   "id": "TG-17",
+   "expected": "bug_report",
+   "predicted": "feature_request",
+   "text": "이거 바다에 선원이 그냥 떠있어야 하는것 같은데 ㅋㅋ 왜 다같이 승천함?? 나만이래?"
+  },
+  {
+   "id": "TG-21",
+   "expected": "bug_report",
+   "predicted": "feature_request",
+   "text": "갑자기 낌낌낌낌....낌낌 이지랄 이거 뭔가 번역 이상하게 된듯?"
+  },
+  {
+   "id": "TG-25",
+   "expected": "bug_report",
+   "predicted": "feature_request",
+   "text": "엥 뽑기 했는데 왜 카드 강화가 안되는 거?? 내 뽑기!!!!!"
+  },
+  {
+   "id": "TH-07",
+   "expected": "praise",
+   "predicted": "other",
+   "text": "애니메이션 퀄리티 무슨 일; 인디게임 맞음??"
+  },
+  {
+   "id": "TH-16",
+   "expected": "other",
+   "predicted": "feature_request",
+   "text": "난 이게임이 홍보하는 방식이 잘못되었다고 생각함... 너무 자기들끼리만 노는 느낌?? 이러니까 뉴비가 없지"
+  }
+ ],
+ "previous hybrid (E5+TF-IDF LogReg)": {
+  "accuracy": 0.7727272727272727,
+  "ci95": [
+   0.63,
+   0.872
+  ],
+  "macro_f1": 0.772256728778468,
+  "per_class_f1": [
+   0.87,
+   0.762,
+   0.762,
+   0.696
+  ],
+  "confusion": [
+   [
+    10,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    8,
+    0,
+    3
+   ],
+   [
+    1,
+    0,
+    8,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    8
+   ]
+  ]
+ }
+}

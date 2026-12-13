@@ -150,13 +150,6 @@ def list_feedback(filters: dict) -> dict:
             )
         )
 
-    if filters["sentiment"]:
-        conditions.append(
-            Attr("sentiment").eq(
-                filters["sentiment"]
-            )
-        )
-
     if filters["keyword"]:
         keyword = filters["keyword"]
 
@@ -214,8 +207,7 @@ def list_feedback(filters: dict) -> dict:
     fields = (
         "request_id",
         "category",
-        "sentiment",
-        "sentiment_confidence",
+        "category_confidence",
         "summary",
         "keywords",
         "needs_review",
@@ -292,6 +284,8 @@ def update_feedback(
     for field in ("category", "sentiment"):
         if field not in updates:
             continue
+    if "category" in updates:
+        names["#category_confidence"] = "category_confidence"
 
         review = f"{field}_review"
         confidence = f"{field}_confidence"
@@ -308,6 +302,7 @@ def update_feedback(
         expressions.extend([
             f"#{review} = :{review}",
             f"#{confidence} = :null",
+            f'#category_confidence = :null'
         ])
 
     try:

@@ -1,72 +1,27 @@
-
-# Stage 1: Build llama.cpp
-FROM public.ecr.aws/lambda/python:3.12 AS builder
-
-RUN dnf install -y \
-    git \
-    gcc \
-    gcc-c++ \
-    cmake \
-    make \
-    && dnf clean all
-
-ARG LLAMA_CPP_REF=b9222
-
-RUN git clone \
-    --depth 1 \
-    --branch ${LLAMA_CPP_REF} \
-    https://github.com/ggml-org/llama.cpp.git \
-    /build/llama.cpp
-
-RUN cmake \
-    -S /build/llama.cpp \
-    -B /build/llama.cpp/build \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=/opt/llama \
-    -DBUILD_SHARED_LIBS=OFF \
-    -DGGML_NATIVE=OFF \
-    -DGGML_CUDA=OFF \
-    -DGGML_BACKEND_DL=OFF \
-    -DLLAMA_OPENSSL=OFF \
-    -DLLAMA_BUILD_COMMON=ON \
-    -DLLAMA_BUILD_SERVER=ON \
-    -DLLAMA_BUILD_TOOLS=ON \
-    -DLLAMA_BUILD_TESTS=OFF \
-    -DLLAMA_BUILD_EXAMPLES=OFF \
-    -DLLAMA_BUILD_UI=OFF \
-    -DLLAMA_USE_PREBUILT_UI=OFF
-
-RUN cmake --build /build/llama.cpp/build \
-    --config Release \
-    --target llama-server \
-    -j 4
-
-
-# Stage 2: Download model files
+# Stage 1: download the pinned E5 files (sha256 verified in download_model.py)
 FROM public.ecr.aws/lambda/python:3.12 AS models
 
 ENV HF_HOME=/tmp/huggingface
 
-RUN pip install --no-cache-dir huggingface_hub
+RUN pip install --no-cache-dir "huggingface_hub>=0.30,<2"
 
-COPY download_models.py /tmp/download_models.py
+COPY download_model.py /tmp/download_model.py
 
-RUN python /tmp/download_models.py \
-    && rm -rf /opt/models/qwen/.cache \
-              /opt/models/sentiment/.cache \
-              /tmp/huggingface
+RUN python /tmp/download_model.py /opt/models/e5 \
+    && rm -rf /tmp/huggingface
 
-# Stage 3: Lambda runtime
+# Stage 2: fine-tuned category classifier (GitHub release asset, sha256 verified)
+FROM public.ecr.aws/lambda/python:3.12 AS ftmodel
+
+COPY download_ft_model.py /tmp/download_ft_model.py
+
+RUN python /tmp/download_ft_model.py /opt/models/ft
+
+# Stage 3: Lambda runtime (no llama.cpp, no Qwen, no sentiment model)
 FROM public.ecr.aws/lambda/python:3.12
 
-RUN dnf install -y libgomp libstdc++ \
-    && dnf clean all
-
-COPY --from=builder \
-    /build/llama.cpp/build/bin/llama-server \
-    /opt/llama/bin/llama-server
-
 COPY --from=models /opt/models /opt/models
+COPY --from=ftmodel /opt/models/ft /opt/models/ft
 
 COPY requirements.txt ${LAMBDA_TASK_ROOT}/
 
@@ -76,23 +31,26 @@ RUN pip install --no-cache-dir \
 
 COPY . ${LAMBDA_TASK_ROOT}/
 
-RUN chmod -R a+rX /opt/models /opt/llama
+RUN chmod -R a+rX /opt/models
 
-ENV HF_HUB_OFFLINE=1
-ENV TRANSFORMERS_OFFLINE=1
-ENV HF_HOME=/tmp/huggingface
+ENV E5_MODEL_DIR=/opt/models/e5
+ENV E5_MODEL_FILE=model_int8.onnx
+ENV FT_MODEL_DIR=/opt/models/ft
+ENV FT_MODEL_FILE=model.onnx
 ENV TOKENIZERS_PARALLELISM=false
 
 RUN python -m compileall -q ${LAMBDA_TASK_ROOT}
 
-RUN /opt/llama/bin/llama-server --version
+RUN test -f /opt/models/e5/model_int8.onnx \
+    && test -f /opt/models/e5/tokenizer.json \
+    && test -f /opt/models/ft/model.onnx \
+    && test -f /opt/models/ft/tokenizer.json \
+    && test -f ${LAMBDA_TASK_ROOT}/core/classifier/classifier.npz
 
-RUN test -f /opt/models/qwen/model.gguf \
-    && test -f /opt/models/sentiment/config.json \
-    && test -f /opt/models/sentiment/tokenizer.json \
-    && test -f /opt/models/sentiment/onnx/model_quantized.onnx
+RUN python -c "import onnxruntime, numpy, tokenizers, pydantic, boto3"
 
-RUN python -c "import onnxruntime, numpy, tokenizers, pydantic, requests, boto3"
+# kiwipiepy is optional: without it keywords fall back to a regex extractor
+RUN python -c "from kiwipiepy import Kiwi; Kiwi()" \
+    || echo "WARNING: kiwipiepy unavailable - regex keyword fallback will be used"
 
 CMD ["handler.lambda_handler"]
-

@@ -1,0 +1,482 @@
+[
+ {
+  "test_id": "TEST001",
+  "text": "공장 배치 연구하는 재미는 있는데 같은 기계 줄을 40번 놓는 건 노가다임. 비슷한 라인 짓다가 손목 나갈 듯. 설계도 복붙 좀 만들어줘.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "자동화",
+  "reason": "설계 복사 기능 요청"
+ },
+ {
+  "test_id": "TEST002",
+  "text": "이번 전투에서 어떤 카드가 몇 번 발동했는지 끝나고 기록으로 볼 수 있으면 좋겠음.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "덱빌딩",
+  "reason": "전투 기록 기능 제안"
+ },
+ {
+  "test_id": "TEST003",
+  "text": "죽으면 처음부터인데도 다음 판에 들고 갈 조합 생각하느라 또 누르게 되는 거, 이거 중독성 심하네.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "로그라이크",
+  "reason": "선택과 결과 호평"
+ },
+ {
+  "test_id": "TEST004",
+  "text": "번역이 매끄럽지는 않음. 근데 상대 보급로 끊어서 역전하는 순간이 너무 좋았다. 전략겜에서 원하던 재미가 이거임.",
+  "expected_category": "praise",
+  "difficulty": "hard",
+  "genre": "전략",
+  "reason": "전략성 높게 평가"
+ },
+ {
+  "test_id": "TEST005",
+  "text": "엔딩 스포 말고, 첫 회차 클리어까지 보통 몇 시간 걸려요?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "소요 시간 문의"
+ },
+ {
+  "test_id": "TEST006",
+  "text": "시즌 접속 보상은 신규 유저만 받는 건가요? 메뉴가 여러 개라 어느 공지에 조건이 적혔는지 모르겠어요.",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "경영",
+  "reason": "보상 조건 문의"
+ },
+ {
+  "test_id": "TEST007",
+  "text": "은신 유닛이 걸리는 조건이 직관적이지 않음. 버그라기보단 시야 계산 범위를 배치 전에 표시해주면 훨씬 납득될 듯.",
+  "expected_category": "feature_request",
+  "difficulty": "hard",
+  "genre": "전략",
+  "reason": "적 시야 표시 제안"
+ },
+ {
+  "test_id": "TEST008",
+  "text": "불 세기 맞춰서 팬 흔드는 감각이 묘하게 진짜 같음. 밤에 하면 배고파짐ㅋㅋ",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "요리",
+  "reason": "조리 손맛 호평"
+ },
+ {
+  "test_id": "TEST009",
+  "text": "음악 볼륨은 놔두고 노트 칠 때 나는 효과음만 따로 줄이게 해주세요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "타격음 음량 분리"
+ },
+ {
+  "test_id": "TEST010",
+  "text": "스킬 설명은 깔끔한데 행동력 2 회복이라고 써놓고 실제로는 0 회복됨; 이건 좀 치명적이지.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "턴제",
+  "reason": "행동력 적용 오류"
+ },
+ {
+  "test_id": "TEST011",
+  "text": "개인 최고 기록의 고스트 차량이랑 달리고 싶음, 숫자만 나오니까 내 주행이 어땠는지 모르겠어요.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "고스트 기능 요청"
+ },
+ {
+  "test_id": "TEST012",
+  "text": "둘이 동시에 버튼 누르는 미니게임인데 설명엔 각자 10점 준다고 써 있거든요. 근데 한 명 점수만 올라요. 협동 규칙인 줄 알고 다섯 번 더 해봐도 똑같음.",
+  "expected_category": "bug_report",
+  "difficulty": "hard",
+  "genre": "파티",
+  "reason": "공동 점수 계산 문제"
+ },
+ {
+  "test_id": "TEST013",
+  "text": "공방 매칭이 한 번씩 답답하긴 한데 네 명이 역할 나눠서 탈출했을 때 개짜릿함. 친구랑 하면 더 재밌을 듯.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "협동",
+  "reason": "팀플 재미 호평"
+ },
+ {
+  "test_id": "TEST014",
+  "text": "분명 결승선 통과했는데 랩 수가 그대로 1임 ㅋㅋ 한 바퀴가 증발하네",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "랩 기록 누락"
+ },
+ {
+  "test_id": "TEST015",
+  "text": "공식 악보도 나와요? 직접 연주해보고 싶은데",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "악보 공개 여부 문의"
+ },
+ {
+  "test_id": "TEST016",
+  "text": "온라인에서 잡기 성공했는데 상대 화면은 회피 처리됨. 리플레이 두 개 비교하니까 결과가 서로 다르네.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "격투",
+  "reason": "대전 판정 불일치"
+ },
+ {
+  "test_id": "TEST017",
+  "text": "이 게임 처음 공개된 게 몇 년도였지, 혹시 아는 분?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "전략",
+  "reason": "출시 시기 질문"
+ },
+ {
+  "test_id": "TEST018",
+  "text": "독 중첩 7인데 턴 끝나니까 상대 체력이 오히려 차네요. 피해량 계산 잘못된 거 아닌가요?",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "덱빌딩",
+  "reason": "중독 효과 계산 오류"
+ },
+ {
+  "test_id": "TEST019",
+  "text": "가게 운영은 재밌는데 오늘 매출 8천 찍었거든요. 근데 장부엔 800으로 나오네요. 이거로 세금까지 매겨져서 빡침.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "경영",
+  "reason": "정산 값 불일치"
+ },
+ {
+  "test_id": "TEST020",
+  "text": "내 컴이 좀 오래돼서 끊길까 걱정인데 권장 램 얼마나 필요함? 최적화 평가 말고 스펙이 궁금.",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "생존",
+  "reason": "성능 요구사항 문의"
+ },
+ {
+  "test_id": "TEST021",
+  "text": "아무것도 안 나오는 복도가 제일 무섭다 ㅋㅋ 발소리만 들려도 손에 땀남.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "공포",
+  "reason": "긴장 연출 호평"
+ },
+ {
+  "test_id": "TEST022",
+  "text": "서킷 디자인 공모전 접수 언제부터임? 공지 못 찾겠다 ㅠ",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "커뮤니티 일정 문의"
+ },
+ {
+  "test_id": "TEST023",
+  "text": "사건 노트에 인물별 태그 추가 좀, 증언 수십 개라 누구 말인지 찾기도 힘듭니다.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "사건 메모 태그 요청"
+ },
+ {
+  "test_id": "TEST024",
+  "text": "초반부터 점프가 너무 어렵네. 내가 못하는 건지 모르겠는데 입문자용 공략 모아둔 곳 있나요?",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "플랫포머",
+  "reason": "공략 위치 문의"
+ },
+ {
+  "test_id": "TEST025",
+  "text": "베이스 들어오는 순간 노트 배치랑 화면 움직임이 딱 맞네 ㄷㄷ 음악게임다운 맛이 있음.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "박자 연출 호평"
+ },
+ {
+  "test_id": "TEST026",
+  "text": "퍼즐 7구역까지 클리어 인증!! 주말 내내 이것만 했다 ㅋㅋ",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "퍼즐",
+  "reason": "클리어 기록 공유"
+ },
+ {
+  "test_id": "TEST027",
+  "text": "일일 장부 UI는 보기 편해요. 근데 내역을 CSV로 내려받을 수 있으면 장기 운영할 때 훨씬 좋을 듯.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "경영",
+  "reason": "내보내기 기능 요청"
+ },
+ {
+  "test_id": "TEST028",
+  "text": "톱니 세 개 방향 맞춰서 불 들어왔거든요? 근데 확인 누르면 다시 초기 배치로 돌아가요.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "퍼즐",
+  "reason": "회전 상태 미반영"
+ },
+ {
+  "test_id": "TEST029",
+  "text": "낚싯줄 장력 게이지가 -4까지 내려감ㅋㅋ 음수도 있었냐 이거",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "낚시",
+  "reason": "장력 수치 오류"
+ },
+ {
+  "test_id": "TEST030",
+  "text": "어제 친구 셋이랑 보스 잡은 영상 편집했음 ㅋㅋ 웃겨서 올려봄.",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "협동",
+  "reason": "플레이 영상 공유"
+ },
+ {
+  "test_id": "TEST031",
+  "text": "분위기 연출은 끝내주는데 유령 등장 후 속삭이는 음성이 무한 반복됨. 메뉴에 들어가도 계속 들리고요. 게임 껐다 켜야 멈추는 거임?",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "공포",
+  "reason": "이벤트 후 음성 반복"
+ },
+ {
+  "test_id": "TEST032",
+  "text": "대시 입력 버퍼 시간 조절되면 좋겠음, 손 느린 사람은 연속 구간이 빡세서.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "메트로배니아",
+  "reason": "입력 보정 옵션 제안"
+ },
+ {
+  "test_id": "TEST033",
+  "text": "이번에 만든 빌드 공유하는 게시판 여기 맞음? 잘못 올렸으면 옮길게요. 조합 얘기하고 싶어서.",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "로그라이크",
+  "reason": "커뮤니티 게시 위치 문의"
+ },
+ {
+  "test_id": "TEST034",
+  "text": "마지막 웨이브에서 자원 딱 하나 남겨놓고 역전했는데 난이도 곡선 기가 막힌다.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "타워디펜스",
+  "reason": "웨이브 구성 호평"
+ },
+ {
+  "test_id": "TEST035",
+  "text": "이번 농장 축제 이벤트 실시간 방송도 하나요?",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "행사 중계 문의"
+ },
+ {
+  "test_id": "TEST036",
+  "text": "오염도 시스템 자체는 마음에 들어요. 다만 빨강·초록만으로 경고하지 말고 무늬나 숫자도 표시해주면 좋겠어요.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "생존",
+  "reason": "수치 표현 방식 개선"
+ },
+ {
+  "test_id": "TEST037",
+  "text": "힌트 한 줄 없어도 답 푸는 순간 아 이거였구나 싶어서 웃음 나는 퍼즐임.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "퍼즐",
+  "reason": "퍼즐 설계 호평"
+ },
+ {
+  "test_id": "TEST038",
+  "text": "마지막 곡 너무 좋았어요 ㅠ 이거 제목이랑 작곡가 정보 어디서 확인하나요?",
+  "expected_category": "other",
+  "difficulty": "mixed",
+  "genre": "음악",
+  "reason": "곡 정보 질문"
+ },
+ {
+  "test_id": "TEST039",
+  "text": "범인 밝혀질 때 앞에서 무심코 읽은 대사들 한꺼번에 연결되는 거 와 진짜 인정.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "서사 반전 호평"
+ },
+ {
+  "test_id": "TEST040",
+  "text": "독 걸린 유닛이 행동 안 해도 지속 턴이 줄어드는 게 규칙인가요? 설명서 읽었는데 헷갈려서 확인하는 거예요.",
+  "expected_category": "other",
+  "difficulty": "hard",
+  "genre": "턴제",
+  "reason": "규칙 설명 문의"
+ },
+ {
+  "test_id": "TEST041",
+  "text": "갑툭튀가 매력인 건 아는데 번쩍이는 장면이 너무 심해요 ㅠ 시작 전에 섬광 경고 켜는 설정 있으면 좋겠어요.",
+  "expected_category": "feature_request",
+  "difficulty": "mixed",
+  "genre": "공포",
+  "reason": "경고 표시 추가 요청"
+ },
+ {
+  "test_id": "TEST042",
+  "text": "친구들이랑 화면 공유하면서 플레이해도 되나? 스트리밍 규정 궁금함",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "공포",
+  "reason": "플레이 방식 문의"
+ },
+ {
+  "test_id": "TEST043",
+  "text": "영하도 아니고 방한복 입었는데 동상 디버프가 5초마다 계속 중첩돼요. 시스템상 의도된 거면 설명이 잘못된 듯합니다.",
+  "expected_category": "bug_report",
+  "difficulty": "hard",
+  "genre": "생존",
+  "reason": "상태 이상 조건 이상"
+ },
+ {
+  "test_id": "TEST044",
+  "text": "골라인 넘었는데 골이 아닌 건지 내 눈이 이상한 건지 모르겠네. 판정 장면을 느리게 다시 볼 수 있게 해주세요.",
+  "expected_category": "feature_request",
+  "difficulty": "hard",
+  "genre": "스포츠",
+  "reason": "판정 재확인 기능 요청"
+ },
+ {
+  "test_id": "TEST045",
+  "text": "자주 쓰는 부대 진형 저장 기능 있으면 좋겠어, 배치 매번 처음부터 하는 거 너무 귀찮음.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "전략",
+  "reason": "전술 프리셋 요청"
+ },
+ {
+  "test_id": "TEST046",
+  "text": "포탑 사거리 4칸이라는데 바로 앞 2칸에 있는 적을 못 쏨. 장애물도 없음.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "타워디펜스",
+  "reason": "범위 계산 버그"
+ },
+ {
+  "test_id": "TEST047",
+  "text": "봄 12일에 심은 씨앗인데 다음 날 보니까 자라는 시간 3일 늘어났어; 계절도 안 바뀜.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "성장일 계산 이상"
+ },
+ {
+  "test_id": "TEST048",
+  "text": "롱노트 끝까지 누르고 있는데 마지막 박자에서만 미스 뜸. 세 판 연속 이러는데 왜죠?",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "리듬",
+  "reason": "롱노트 판정 오류"
+ },
+ {
+  "test_id": "TEST049",
+  "text": "실물 카드 굿즈도 팔 생각 없나요? 소장하고 싶은데",
+  "expected_category": "other",
+  "difficulty": "easy",
+  "genre": "덱빌딩",
+  "reason": "상품 계획 질문"
+ },
+ {
+  "test_id": "TEST050",
+  "text": "벽 점프 판정이 가끔 얄밉긴 함. 근데 스테이지마다 돌아가는 동선을 새로 생각하게 하네. 이 레벨 디자인은 인정할 수밖에 없다.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "플랫포머",
+  "reason": "레벨 디자인 호평"
+ },
+ {
+  "test_id": "TEST051",
+  "text": "비 오면 동물들이 알아서 처마 밑으로 들어가는 거 보셨어요? 이런 사소한 디테일 너무 귀엽네요.",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "일상 디테일 호평"
+ },
+ {
+  "test_id": "TEST052",
+  "text": "처음 설명이 길어서 나갈 뻔했는데 직원 배치 시작하니까 시간 순삭이네. 이 루프는 잘 만들었다.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "경영",
+  "reason": "운영 루프 호평"
+ },
+ {
+  "test_id": "TEST053",
+  "text": "터널 들어갈 때 엔진 울림 달라지는 거 좋아서 맨날 볼륨 올리고 달림 ㅋㅋ",
+  "expected_category": "praise",
+  "difficulty": "easy",
+  "genre": "레이싱",
+  "reason": "운전 사운드 호평"
+ },
+ {
+  "test_id": "TEST054",
+  "text": "카드 설명이 처음엔 난해했어요. 그런데 효과 연계 이해하고 나니 덱 짜는 재미가 미쳤습니다.",
+  "expected_category": "praise",
+  "difficulty": "mixed",
+  "genre": "덱빌딩",
+  "reason": "전략 깊이 호평"
+ },
+ {
+  "test_id": "TEST055",
+  "text": "초반에 추위 때문에 계속 죽어서 욕 엄청 했거든. 근데 피난처 제대로 지은 뒤엔 그 고생까지 의미 있어짐. 결국 또 켰다.",
+  "expected_category": "praise",
+  "difficulty": "hard",
+  "genre": "생존",
+  "reason": "도전 욕구 호평"
+ },
+ {
+  "test_id": "TEST056",
+  "text": "어려운 건 오히려 좋아요. 근데 발판에 닿지도 않았는데 밟은 걸로 처리돼서 바닥으로 떨어짐. 점프 타이밍 탓은 진짜 아니라고요 ㅅㅂ.",
+  "expected_category": "bug_report",
+  "difficulty": "mixed",
+  "genre": "플랫포머",
+  "reason": "접촉 판정 오류"
+ },
+ {
+  "test_id": "TEST057",
+  "text": "녹음테이프 확보했는데 심문에서 그 증거만 회색으로 비활성화돼 있어요. 같은 세이브로 다시 해도 그렇네요.",
+  "expected_category": "bug_report",
+  "difficulty": "easy",
+  "genre": "추리",
+  "reason": "증거 선택 불가"
+ },
+ {
+  "test_id": "TEST058",
+  "text": "웨이브 초반 1분은 진짜 할 게 없음... 2배속 버튼이라도 넣어주셈.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "타워디펜스",
+  "reason": "진행 배속 추가"
+ },
+ {
+  "test_id": "TEST059",
+  "text": "입양한 양 이름 나중에 바꿀 수 있게 해줘ㅋㅋ 오타 난 채로 평생 키우는 중",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "농장",
+  "reason": "동물 이름 변경 요청"
+ },
+ {
+  "test_id": "TEST060",
+  "text": "선 연결 퍼즐이 색으로만 구분되는데 모양도 같이 표시해 주면 좋겠어요. 색 구별이 힘듭니다.",
+  "expected_category": "feature_request",
+  "difficulty": "easy",
+  "genre": "퍼즐",
+  "reason": "색약 접근성 요청"
+ }
+]

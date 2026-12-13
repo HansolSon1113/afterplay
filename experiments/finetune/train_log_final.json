@@ -1,0 +1,43 @@
+{
+ "args": {
+  "name": "base_final",
+  "epochs": 4,
+  "lr": 2e-05,
+  "head_lr": 0.001,
+  "bs": 16,
+  "seed": 0,
+  "max_len": 128,
+  "smooth": 0.1,
+  "add_dev": true,
+  "no_gpt": false,
+  "model": "intfloat/multilingual-e5-base",
+  "extra": ""
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.1561538731003855,
+   "dev_acc": 0.853448275862069,
+   "dev_macro_f1": 0.8526122999807211
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6231529987775363,
+   "dev_acc": 0.9655172413793104,
+   "dev_macro_f1": 0.9651998849582974
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.46730354854038786,
+   "dev_acc": 0.9913793103448276,
+   "dev_macro_f1": 0.9912280701754386
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.40249036989369236,
+   "dev_acc": 0.9913793103448276,
+   "dev_macro_f1": 0.9912280701754386
+  }
+ ],
+ "n_train": 728
+}
