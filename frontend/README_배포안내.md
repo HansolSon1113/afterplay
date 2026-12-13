@@ -36,9 +36,9 @@ python -m http.server 8000
 
 | Method | URL | 요청/응답 |
 |---|---|---|
-| POST | `/feedback/analyze` | `{ "request_id": "UUIDv4", "input": "텍스트" }` → `category`, `keywords`, `summary`, `evidence`, `needs_review`, `request_id` 등 |
+| POST | `/feedback/analyze` | `{ "request_id": "UUIDv4", "input": "텍스트" }` → HTTP 202와 `{ "request_id": "UUIDv4", "status": "submitted" }` |
 | GET | `/feedback?limit=100` | `{ "items": [...], "next_cursor": null }` |
-| GET | `/feedback/{request_id}` | 단일 피드백 레코드 (`input`, `category` 등) |
+| GET | `/feedback/{request_id}` | 분석 상태 `submitted`, `completed`, `failed`와 결과 또는 오류 |
 | PATCH | `/feedback/{request_id}` | `{ "category": "bug_report", "needs_review": false, "revision": 1 }` |
 
 - 기존 ONNX 시스템 명세서 5장 구조를 기준으로 제작했습니다. **팀의 실제 Lambda 코드가 반환하는 JSON 구조를 확인하지 못했기 때문에, 통합 시 필드 및 경로 수정이 필요할 수 있습니다.**
@@ -78,7 +78,7 @@ AFTERPLAY_frontend_deploy/
 ### 5. 배포 전 테스트 목록
 
 - 데모: 왼쪽 메뉴 이동, 목록 클릭, 통계 토글, 필터/초기화, 샘플 분석, 상세 수동 수정
-- LIVE: GET 목록, POST 분석 정상 200, 400 오류, GET 상세, PATCH 수정, 인증 401, CORS 확인
+- LIVE: GET 목록, POST 제출 202, GET 분석 결과 200, 입력 오류 400, PATCH 수정, 인증 401, CORS 확인
 - 실제 수치와 데모 수치 혼동 방지. 모델 신뢰도는 백엔드의 `category_score`를 표시할 뿐 확률이라고 주장하지 않습니다.
 
 **주의:** 이 코드는 실행·배포 가능한 프론트 초안이지, 실제 AWS 계정의 API·Lambda 인증 및 응답이 검증된 완성 통합 제품은 아닙니다.

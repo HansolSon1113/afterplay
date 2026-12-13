@@ -139,6 +139,13 @@ class E2E(unittest.TestCase):
         r = crud.lambda_handler(event("PATCH", "/feedback/" + U1, {"category": "feature_request", "needs_review": False, "revision": d["revision"]}, path_params={"request_id": U1}), None); p = json.loads(r["body"])
         self.assertEqual(r["statusCode"], 200, p); self.assertEqual((p["category"], p["revision"], p["manually_modified"]), ("feature_request", d["revision"] + 1, True))
         self.assertNotIn("sentiment", p)
+        self.assertEqual(p["category_review"]["label"], "feature_request")
+        self.assertEqual(p["category_review"]["reviewed_by"], "u")
+        self.assertEqual(p["category_review"]["revision"], p["revision"])
+        self.assertNotIn("sentiment_review", p)
+        r = crud.lambda_handler(event("GET", "/feedback", params={"category_reviewed": "true"}), None)
+        self.assertEqual(r["statusCode"], 200)
+        self.assertEqual([item["request_id"] for item in json.loads(r["body"])["items"]], [U1])
         r = crud.lambda_handler(event("PATCH", "/feedback/" + U1, {"category": "praise", "revision": d["revision"]}, path_params={"request_id": U1}), None)
         self.assertEqual((r["statusCode"], json.loads(r["body"])["error"]["code"]), (409, "REVISION_CONFLICT"))
         r = crud.lambda_handler(event("PATCH", "/feedback/" + U1, {"sentiment": "positive", "revision": 2}, path_params={"request_id": U1}), None)
@@ -148,6 +155,33 @@ class E2E(unittest.TestCase):
         item = boto3.resource("dynamodb").Table("afterplay-feedback").get_item(Key={"request_id": U1})["Item"]
         self.assertEqual(item["original_prediction"]["category"], "bug_report")    # original prediction is preserved
         self.assertIsNone(item.get("category_confidence"))                          # model confidence cleared after human edit
+
+    def test_07_async_submission(self):
+        inference = load("inference")
+        rid = "550e8400-e29b-41d4-a716-446655440017"
+        request = event("POST", "/feedback/analyze", {"request_id": rid, "input": BUG})
+        request["stageVariables"] = {"async_analysis": "true"}
+        table = boto3.resource("dynamodb").Table("afterplay-feedback")
+
+        for _ in range(2):
+            submitted = inference.lambda_handler(request, None)
+            self.assertEqual(submitted["statusCode"], 202)
+            self.assertEqual(json.loads(submitted["body"]), {"request_id": rid, "status": "submitted"})
+        self.assertNotIn("created_sort_key", table.get_item(Key={"request_id": rid})["Item"])
+
+        change = {"Records": [{"eventSource": "aws:dynamodb", "eventName": "INSERT", "dynamodb": {
+            "NewImage": {"request_id": {"S": rid}, "status": {"S": "submitted"}},
+        }}]}
+        inference.lambda_handler(change, None)
+        completed = table.get_item(Key={"request_id": rid})["Item"]
+        self.assertEqual((completed["status"], completed["category"]), ("completed", "bug_report"))
+        self.assertIn("submitted_at", completed)
+        inference.lambda_handler(change, None)
+        self.assertEqual(table.get_item(Key={"request_id": rid})["Item"], completed)
+        self.assertEqual(inference.lambda_handler(request, None)["statusCode"], 200)
+
+        request["body"] = json.dumps({"request_id": rid, "input": "완전히 다른 내용입니다"})
+        self.assertEqual(inference.lambda_handler(request, None)["statusCode"], 409)
 
 
 if __name__ == "__main__":

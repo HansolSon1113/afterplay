@@ -14,7 +14,7 @@
             }
         }
     },
-    "body": "{\"category\":\"feature_request\",\"sentiment\":\"neutral\",\"needs_review\":false,\"revision\":1}",
+    "body": "{\"category\":\"feature_request\",\"needs_review\":false,\"revision\":1}",
     "isBase64Encoded": false
 }
 

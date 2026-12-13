@@ -13,6 +13,9 @@ from schemas import (
     validate_request_id,
     validate_filters,
     validate_update,
+    validate_game_id,
+    validate_game_create,
+    validate_game_update,
 )
 
 from feedback_repository import (
@@ -21,6 +24,15 @@ from feedback_repository import (
     update_feedback,
     FeedbackNotFound,
     RevisionConflict,
+)
+
+from game_repository import (
+    create_game,
+    get_game,
+    list_games,
+    update_game,
+    rotate_api_key,
+    GameNotFound,
 )
 
 
@@ -114,7 +126,7 @@ def parse_body(event):
 
 
 def public_detail(item):
-    return {
+    detail = {
         key: value
         for key, value in item.items()
         if key not in {
@@ -124,6 +136,73 @@ def public_detail(item):
             "embedding_b64",
         }
     }
+    detail["game_id"] = item.get("project_id")
+
+    return detail
+
+
+def is_games_path(event):
+    resource = event.get("resource") or event.get("path") or ""
+
+    return resource.startswith("/games")
+
+
+def handle_games(event, method, claims):
+    """Admin game registry.
+
+    POST  /games                    register a game (returns api_key once)
+    GET   /games                    list games
+    GET   /games/{game_id}          game detail
+    PATCH /games/{game_id}          name / description / status
+    POST  /games/{game_id}/api-key  rotate the key (returns api_key once)
+    """
+    raw_game_id = (
+        event.get("pathParameters") or {}
+    ).get("game_id")
+
+    game_id = (
+        validate_game_id(raw_game_id)
+        if raw_game_id
+        else None
+    )
+
+    resource = event.get("resource") or event.get("path") or ""
+
+    if method == "POST" and not game_id:
+        game = create_game(
+            validate_game_create(parse_body(event)),
+            created_by=claims.get("sub"),
+        )
+
+        return response(201, game)
+
+    if method == "GET" and not game_id:
+        return response(200, list_games())
+
+    if method == "GET" and game_id:
+        return response(200, get_game(game_id))
+
+    if method == "PATCH" and game_id:
+        return response(
+            200,
+            update_game(
+                game_id,
+                validate_game_update(parse_body(event)),
+            ),
+        )
+
+    if (
+        method == "POST"
+        and game_id
+        and resource.rstrip("/").endswith("/api-key")
+    ):
+        return response(200, rotate_api_key(game_id))
+
+    return error_response(
+        404,
+        "NOT_FOUND",
+        "Endpoint not found.",
+    )
 
 
 def lambda_handler(event, context):
@@ -147,6 +226,9 @@ def lambda_handler(event, context):
         )
 
     try:
+        if is_games_path(event):
+            return handle_games(event, method, claims)
+
         path_params = (
             event.get("pathParameters") or {}
         )
@@ -205,7 +287,6 @@ def lambda_handler(event, context):
                     "manually_modified": True,
                     "revision": result["revision"],
                     "category_review": result.get("category_review"),
-                    "sentiment_review": result.get("sentiment_review"),
                 },
             )
 
@@ -229,6 +310,13 @@ def lambda_handler(event, context):
             "FEEDBACK_NOT_FOUND",
             "Feedback does not exist.",
             request_id,
+        )
+
+    except GameNotFound:
+        return error_response(
+            404,
+            "GAME_NOT_FOUND",
+            "Game does not exist.",
         )
 
     except RevisionConflict:

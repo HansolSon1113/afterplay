@@ -3,6 +3,9 @@ import os
 
 APP_ENV = os.getenv("APP_ENV", "production")
 TABLE_NAME = os.getenv("TABLE_NAME", "afterplay-feedback")
+GAMES_TABLE_NAME = os.getenv("GAMES_TABLE_NAME", "afterplay-games")
+GAME_ID_PATTERN = r"^game_[0-9a-f]{16}$"
+GAME_KEY_HEADER = "x-game-key"
 PROJECT_ID = os.getenv("PROJECT_ID", "AFTERPLAY")
 INDEX_NAME = "ProjectCreatedAtIndex"
 

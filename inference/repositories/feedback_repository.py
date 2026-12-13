@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import boto3
 
-from boto3.dynamodb.conditions import Key
+from boto3.dynamodb.conditions import Attr, Key
 from botocore.exceptions import ClientError
 
 from config import (
@@ -74,13 +74,19 @@ class FeedbackRepository:
 
         return from_dynamodb(item)
 
-    def save(self, record: dict) -> bool:
+    def save(self, record: dict, *, from_submission: bool = False) -> bool:
+        condition = Attr("request_id").not_exists()
+        if from_submission:
+            condition = (
+                Attr("status").eq("submitted")
+                & Attr("project_id").eq(record["project_id"])
+                & Attr("input_hash").eq(record["input_hash"])
+            )
+
         try:
             self.table.put_item(
                 Item=to_dynamodb(record),
-                ConditionExpression=(
-                    "attribute_not_exists(request_id)"
-                ),
+                ConditionExpression=condition,
             )
 
             return True
@@ -95,6 +101,7 @@ class FeedbackRepository:
 
     def get_recent_feedback(
         self,
+        project_id: str = PROJECT_ID,
         limit: int = SIMILARITY_MAX_CANDIDATES,
     ) -> list[dict]:
 
@@ -105,7 +112,7 @@ class FeedbackRepository:
             params = {
                 "IndexName": INDEX_NAME,
                 "KeyConditionExpression": (
-                    Key("project_id").eq(PROJECT_ID)
+                    Key("project_id").eq(project_id)
                 ),
                 "ScanIndexForward": False,
                 "Limit": min(

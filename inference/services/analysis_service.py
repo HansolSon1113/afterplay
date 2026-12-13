@@ -3,6 +3,8 @@ import time
 
 from datetime import datetime, timezone
 
+from botocore.exceptions import BotoCoreError, ClientError
+
 from config import (
     PROJECT_ID,
     MODEL_VERSION,
@@ -15,7 +17,6 @@ from config import (
 from schemas import AnalysisRequest
 
 from core.preprocessor import preprocess
-from core import e5_engine
 
 from repositories.feedback_repository import (
     feedback_repository,
@@ -29,6 +30,13 @@ class RequestConflictError(Exception):
     pass
 
 
+def game_context(request: AnalysisRequest) -> dict | None:
+    if request.context is None:
+        return None
+
+    return request.context.model_dump(exclude_none=True) or None
+
+
 class AnalysisService:
     def __init__(self):
         self.repository = feedback_repository
@@ -37,6 +45,7 @@ class AnalysisService:
         self,
         request_id: str,
         input_hash: str,
+        project_id: str = PROJECT_ID,
     ) -> dict | None:
 
         existing = self.repository.get(request_id)
@@ -45,7 +54,7 @@ class AnalysisService:
             return None
 
         if (
-            existing.get("project_id") != PROJECT_ID
+            existing.get("project_id") != project_id
             or existing.get("input_hash") != input_hash
         ):
             raise RequestConflictError(
@@ -54,7 +63,7 @@ class AnalysisService:
 
         return existing
 
-    def load_candidates(self) -> list[dict] | None:
+    def load_candidates(self, project_id: str = PROJECT_ID) -> list[dict] | None:
         """Recent stored feedback for similar-report search.
         Similarity is optional: a failure here must not fail the analysis."""
 
@@ -62,7 +71,7 @@ class AnalysisService:
             return None
 
         try:
-            return self.repository.get_recent_feedback()
+            return self.repository.get_recent_feedback(project_id)
         except Exception as exc:
             logger.warning(
                 "similarity candidates unavailable type=%s",
@@ -73,9 +82,8 @@ class AnalysisService:
     def analyze(
         self,
         request: AnalysisRequest,
+        project_id: str = PROJECT_ID,
     ) -> dict:
-
-        start = time.perf_counter()
 
         request_id = str(request.request_id)
 
@@ -86,12 +94,85 @@ class AnalysisService:
         existing = self.check_existing(
             request_id,
             input_hash,
+            project_id,
         )
 
         if existing is not None:
             return existing
 
-        candidates = self.load_candidates()
+        return self.run_analysis(
+            request_id,
+            masked_text,
+            input_hash,
+            project_id=project_id,
+            game_context=game_context(request),
+        )
+
+    def submit(self, request: AnalysisRequest, project_id: str = PROJECT_ID) -> dict:
+        request_id = str(request.request_id)
+        masked_text, input_hash = preprocess(request.input)
+        submitted_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        # Without a sort key, pending jobs stay out of the feedback list index.
+        record = {
+            "request_id": request_id,
+            "project_id": project_id,
+            "input": masked_text,
+            "input_hash": input_hash,
+            "status": "submitted",
+            "submitted_at": submitted_at,
+        }
+        context = game_context(request)
+        if context:
+            record["game_context"] = context
+        if self.repository.save(record):
+            return record
+
+        existing = self.check_existing(request_id, input_hash, project_id)
+        if existing is None:
+            raise RuntimeError("Conditional submission failed")
+        return existing
+
+    def process_submission(self, request_id: str) -> dict | None:
+        record = self.repository.get(request_id)
+        if not record or not record.get("project_id") or record.get("status") != "submitted":
+            return None
+
+        try:
+            return self.run_analysis(
+                request_id,
+                record["input"],
+                record["input_hash"],
+                submitted_at=record["submitted_at"],
+                project_id=record["project_id"],
+                game_context=record.get("game_context"),
+            )
+        except (BotoCoreError, ClientError):
+            raise
+        except Exception as exc:
+            logger.error("Submitted analysis failed request_id=%s type=%s", request_id, type(exc).__name__)
+            failed = {
+                **record,
+                "status": "failed",
+                "error": {"code": "INFERENCE_ERROR", "message": "Feedback analysis failed.", "retryable": False},
+            }
+            if self.repository.save(failed, from_submission=True):
+                return failed
+            return None
+
+    def run_analysis(
+        self,
+        request_id: str,
+        masked_text: str,
+        input_hash: str,
+        *,
+        submitted_at: str | None = None,
+        project_id: str = PROJECT_ID,
+        game_context: dict | None = None,
+    ) -> dict:
+        from core import e5_engine
+
+        start = time.perf_counter()
+        candidates = self.load_candidates(project_id)
 
         inference_start = time.perf_counter()
 
@@ -130,7 +211,7 @@ class AnalysisService:
 
         record = {
             "request_id": request_id,
-            "project_id": PROJECT_ID,
+            "project_id": project_id,
             "input": masked_text,
             "input_hash": input_hash,
             "status": "completed",
@@ -170,13 +251,19 @@ class AnalysisService:
             (time.perf_counter() - start) * 1000
         )
 
-        # Conditional PutItem
-        saved = self.repository.save(record)
+        if submitted_at is not None:
+            record["submitted_at"] = submitted_at
+
+        if game_context:
+            record["game_context"] = game_context
+
+        saved = self.repository.save(record, from_submission=submitted_at is not None)
 
         if not saved:
             existing = self.check_existing(
                 request_id,
                 input_hash,
+                project_id,
             )
 
             if existing is None:

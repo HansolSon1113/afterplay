@@ -17,9 +17,12 @@ from config import (
     CORS_ORIGIN,
     MAX_INPUT_LENGTH,
     PROJECT_ID,
+    GAME_KEY_HEADER,
 )
 
 from schemas import AnalysisRequest
+
+from repositories.game_repository import game_repository
 
 from services.analysis_service import (
     analysis_service,
@@ -44,7 +47,7 @@ def response(status_code: int, body: dict) -> dict:
         headers.update({
             "Access-Control-Allow-Origin": CORS_ORIGIN,
             "Access-Control-Allow-Headers": (
-                "Content-Type,Authorization"
+                "Content-Type,Authorization,X-Game-Key"
             ),
             "Access-Control-Allow-Methods": (
                 "GET,POST,PATCH,OPTIONS"
@@ -127,6 +130,7 @@ def emit_metrics(
     success: bool,
     latency_ms: int,
     needs_review=False,
+    project_id=PROJECT_ID,
 ):
     metrics = {
         "AnalysisSuccess": int(success),
@@ -155,6 +159,7 @@ def emit_metrics(
             }],
         },
         "Project": PROJECT_ID,
+        "GameId": project_id,
         **metrics,
     }))
 
@@ -179,18 +184,55 @@ def public_record(record: dict) -> dict:
     )
 
     return {
-        field: record.get(field)
-        for field in fields
+        **{
+            field: record.get(field)
+            for field in fields
+        },
+        "game_id": record.get("project_id"),
+        "context": record.get("game_context"),
     }
+
+
+def header(event: dict, name: str) -> str | None:
+    for key, value in (event.get("headers") or {}).items():
+        if key.lower() == name:
+            return value
+
+    return None
+
+
+def path_game_id(event: dict) -> str | None:
+    """game_id of the game ingestion route POST /games/{game_id}/feedback."""
+    return (event.get("pathParameters") or {}).get("game_id")
 
 
 def lambda_handler(event, context):
     global cold_start
 
+    if "Records" in event:
+        for record in event["Records"]:
+            if record.get("eventSource") != "aws:dynamodb" or record.get("eventName") != "INSERT":
+                continue
+            image = record["dynamodb"]["NewImage"]
+            if image.get("status", {}).get("S") == "submitted":
+                started = time.perf_counter()
+                result = analysis_service.process_submission(image["request_id"]["S"])
+                if result is not None:
+                    emit_metrics(
+                        success=result["status"] == "completed",
+                        latency_ms=round((time.perf_counter() - started) * 1000),
+                        needs_review=bool(result.get("needs_review")),
+                        project_id=result.get("project_id", PROJECT_ID),
+                    )
+        return
+
     start = time.perf_counter()
     request_id = None
     success = False
     needs_review = False
+    project_id = PROJECT_ID
+    game_route = path_game_id(event)
+    is_submission = (event.get("stageVariables") or {}).get("async_analysis") == "true"
 
     logger.info(
         "request_started cold_start=%s",
@@ -202,7 +244,8 @@ def lambda_handler(event, context):
     if event.get("httpMethod") == "OPTIONS":
         return response(200, {})
 
-    if not is_admin(event):
+    # Game route: authenticated by the game's API key (X-Game-Key), not Cognito.
+    if game_route is None and not is_admin(event):
         return error_response(
             403,
             "FORBIDDEN",
@@ -210,6 +253,29 @@ def lambda_handler(event, context):
         )
 
     try:
+        if game_route is not None:
+            game = game_repository.authenticate(
+                game_route,
+                header(event, GAME_KEY_HEADER),
+            )
+
+            # Unknown game and wrong key look the same to the caller.
+            if game is None:
+                return error_response(
+                    401,
+                    "INVALID_GAME_KEY",
+                    "Game ID or game key is invalid.",
+                )
+
+            if game.get("status") != "active":
+                return error_response(
+                    403,
+                    "GAME_DISABLED",
+                    "This game is disabled.",
+                )
+
+            project_id = game_route
+
         body = parse_body(event)
 
         raw_input = body.get("input")
@@ -233,7 +299,38 @@ def lambda_handler(event, context):
 
         request_id = str(request.request_id)
 
-        record = analysis_service.analyze(request)
+        if game_route is not None:
+            if request.game_id not in (None, game_route):
+                return error_response(
+                    400,
+                    "GAME_ID_MISMATCH",
+                    "game_id in the body does not match the path.",
+                    request_id,
+                )
+
+        elif request.game_id is not None:
+            if game_repository.get(request.game_id) is None:
+                return error_response(
+                    404,
+                    "GAME_NOT_FOUND",
+                    "Game does not exist.",
+                    request_id,
+                )
+
+            project_id = request.game_id
+
+        if is_submission:
+            record = analysis_service.submit(request, project_id)
+        else:
+            record = analysis_service.analyze(request, project_id)
+
+        if record["status"] == "submitted":
+            return response(202, {"request_id": request_id, "status": "submitted"})
+        if record["status"] == "failed":
+            return response(
+                200 if is_submission else 500,
+                {"request_id": request_id, "status": "failed", "error": record["error"]},
+            )
 
         success = True
         needs_review = bool(
@@ -340,7 +437,7 @@ def lambda_handler(event, context):
         )
 
     finally:
-        if request_id is not None:
+        if request_id is not None and not is_submission:
             emit_metrics(
                 success=success,
                 latency_ms=round(
@@ -348,5 +445,6 @@ def lambda_handler(event, context):
                     * 1000
                 ),
                 needs_review=needs_review,
+                project_id=project_id,
             )
 

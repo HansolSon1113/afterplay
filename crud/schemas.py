@@ -1,4 +1,7 @@
 
+import os
+import re
+
 from uuid import UUID
 
 
@@ -8,6 +11,76 @@ CATEGORIES = {
     "praise",
     "other",
 }
+
+DEFAULT_PROJECT_ID = os.getenv("PROJECT_ID", "AFTERPLAY")
+GAME_ID_PATTERN = re.compile(r"^game_[0-9a-f]{16}$")
+GAME_STATUSES = {"active", "disabled"}
+
+
+def validate_game_id(value: str) -> str:
+    if not isinstance(value, str) or not GAME_ID_PATTERN.match(value):
+        raise ValueError("Invalid game_id")
+
+    return value
+
+
+def _text(body, field, max_length, required=False):
+    value = body.get(field)
+
+    if value is None and not required:
+        return None
+
+    if not isinstance(value, str):
+        raise ValueError(f"{field} must be a string")
+
+    value = value.strip()
+
+    if required and not value:
+        raise ValueError(f"{field} must not be empty")
+
+    if len(value) > max_length:
+        raise ValueError(f"{field} is too long")
+
+    return value
+
+
+def validate_game_create(body: dict) -> dict:
+    if set(body) - {"name", "description"}:
+        raise ValueError("Unsupported game fields")
+
+    game = {"name": _text(body, "name", 100, required=True)}
+
+    description = _text(body, "description", 500)
+
+    if description is not None:
+        game["description"] = description
+
+    return game
+
+
+def validate_game_update(body: dict) -> dict:
+    if set(body) - {"name", "description", "status"}:
+        raise ValueError("Unsupported game fields")
+
+    updates = {}
+
+    if "name" in body:
+        updates["name"] = _text(body, "name", 100, required=True)
+
+    if "description" in body:
+        updates["description"] = _text(body, "description", 500, required=True) if body["description"] else ""
+
+    if "status" in body:
+        if body["status"] not in GAME_STATUSES:
+            raise ValueError("Invalid status")
+
+        updates["status"] = body["status"]
+
+    if not updates:
+        raise ValueError("No fields to update")
+
+    return updates
+
 
 def validate_request_id(value: str) -> str:
     parsed = UUID(value)
@@ -54,7 +127,15 @@ def validate_filters(params: dict) -> dict:
 
         needs_review = value == "true"
 
+    game_id = params.get("game_id")
+
+    if game_id:
+        validate_game_id(game_id)
+    else:
+        game_id = DEFAULT_PROJECT_ID
+
     filters = {
+        "game_id": game_id,
         "category": category,
         "keyword": keyword,
         "needs_review": needs_review,

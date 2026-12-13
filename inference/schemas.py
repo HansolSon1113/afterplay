@@ -9,7 +9,7 @@ from pydantic import (
     field_validator,
 )
 
-from config import MAX_INPUT_LENGTH
+from config import MAX_INPUT_LENGTH, GAME_ID_PATTERN
 
 
 Category = Literal[
@@ -19,10 +19,24 @@ Category = Literal[
     "other",
 ]
 
+class GameContext(BaseModel):
+    """Optional QA context a game attaches to a report."""
+    model_config = ConfigDict(extra="forbid")
+
+    build_version: str | None = Field(default=None, max_length=64)
+    platform: str | None = Field(default=None, max_length=32)
+    scene: str | None = Field(default=None, max_length=128)
+
+
 class AnalysisRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     request_id: UUID
+
+    # Admin requests may target a registered game; game requests take it from the path.
+    game_id: str | None = Field(default=None, pattern=GAME_ID_PATTERN)
+
+    context: GameContext | None = None
 
     input: str = Field(
         min_length=1,

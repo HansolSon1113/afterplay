@@ -114,7 +114,7 @@ def decode_cursor(cursor, filters):
         ):
             raise ValueError("Invalid cursor values")
 
-        if key["project_id"] != PROJECT_ID:
+        if key["project_id"] != filters["game_id"]:
             raise ValueError("Invalid project")
 
         return key
@@ -131,10 +131,8 @@ def get_feedback(request_id: str) -> dict:
 
     item = response.get("Item")
 
-    if (
-        item is None
-        or item.get("project_id") != PROJECT_ID
-    ):
+    # Admins see every game's feedback; records without a project are not feedback.
+    if item is None or not item.get("project_id"):
         raise FeedbackNotFound()
 
     return convert_value(item)
@@ -176,7 +174,7 @@ def list_feedback(filters: dict) -> dict:
     params = {
         "IndexName": INDEX_NAME,
         "KeyConditionExpression": (
-            Key("project_id").eq(PROJECT_ID)
+            Key("project_id").eq(filters["game_id"])
         ),
         "Limit": filters["limit"],
         "ScanIndexForward": (
@@ -219,8 +217,11 @@ def list_feedback(filters: dict) -> dict:
 
     public_items = [
         {
-            field: item.get(field)
-            for field in fields
+            **{
+                field: item.get(field)
+                for field in fields
+            },
+            "game_id": item.get("project_id"),
         }
         for item in items
     ]
@@ -253,7 +254,6 @@ def update_feedback(
     values = {
         ":expected_revision": revision,
         ":next_revision": revision + 1,
-        ":project": PROJECT_ID,
         ":modified": True,
         ":updated_at": datetime.now(
             timezone.utc
@@ -281,28 +281,20 @@ def update_feedback(
             f"{name} = {variable}"
         )
 
-    for field in ("category", "sentiment"):
-        if field not in updates:
-            continue
     if "category" in updates:
+        names["#category_review"] = "category_review"
         names["#category_confidence"] = "category_confidence"
-
-        review = f"{field}_review"
-        confidence = f"{field}_confidence"
-        names[f"#{review}"] = review
-        names[f"#{confidence}"] = confidence
-        values[f":{review}"] = {
-            "label": updates[field],
+        values[":category_review"] = {
+            "label": updates["category"],
             "reviewed_at": values[":updated_at"],
             "reviewed_by": reviewer_id,
-            "revision": revision + 1,
+            "revision": values[":next_revision"],
         }
         values[":null"] = None
 
         expressions.extend([
-            f"#{review} = :{review}",
-            f"#{confidence} = :null",
-            f'#category_confidence = :null'
+            "#category_review = :category_review",
+            "#category_confidence = :null",
         ])
 
     try:
@@ -315,7 +307,7 @@ def update_feedback(
 
             ConditionExpression=(
                 "attribute_exists(request_id)"
-                " AND #project = :project"
+                " AND attribute_exists(#project)"
                 " AND #revision = :expected_revision"
             ),
 
