@@ -173,6 +173,13 @@ def list_feedback(filters: dict) -> dict:
             )
         )
 
+    category_reviewed = filters.get("category_reviewed")
+
+    if category_reviewed is True:
+        conditions.append(Attr("category_review").exists())
+    elif category_reviewed is False:
+        conditions.append(Attr("category_review").not_exists())
+
     params = {
         "IndexName": INDEX_NAME,
         "KeyConditionExpression": (
@@ -240,6 +247,8 @@ def update_feedback(
     request_id: str,
     revision: int,
     updates: dict,
+    *,
+    reviewer_id: str | None = None,
 ) -> dict:
 
     names = {
@@ -280,18 +289,26 @@ def update_feedback(
             f"{name} = {variable}"
         )
 
-    # Model confidence no longer describes
-    # the label if a human replaces it.
-    if "sentiment" in updates:
-        names["#sentiment_confidence"] = (
-            "sentiment_confidence"
-        )
+    for field in ("category", "sentiment"):
+        if field not in updates:
+            continue
 
+        review = f"{field}_review"
+        confidence = f"{field}_confidence"
+        names[f"#{review}"] = review
+        names[f"#{confidence}"] = confidence
+        values[f":{review}"] = {
+            "label": updates[field],
+            "reviewed_at": values[":updated_at"],
+            "reviewed_by": reviewer_id,
+            "revision": revision + 1,
+        }
         values[":null"] = None
 
-        expressions.append(
-            "#sentiment_confidence = :null"
-        )
+        expressions.extend([
+            f"#{review} = :{review}",
+            f"#{confidence} = :null",
+        ])
 
     try:
         response = table.update_item(

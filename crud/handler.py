@@ -80,13 +80,7 @@ def error_response(
     )
 
 
-def is_admin(event):
-    claims = (
-        event.get("requestContext", {})
-        .get("authorizer", {})
-        .get("claims", {})
-    )
-
+def is_admin(claims):
     groups = claims.get("cognito:groups", [])
 
     if isinstance(groups, str):
@@ -138,7 +132,13 @@ def lambda_handler(event, context):
     if method == "OPTIONS":
         return response(200, {})
 
-    if not is_admin(event):
+    claims = (
+        event.get("requestContext", {})
+        .get("authorizer", {})
+        .get("claims", {})
+    )
+
+    if not is_admin(claims):
         return error_response(
             403,
             "FORBIDDEN",
@@ -189,6 +189,7 @@ def lambda_handler(event, context):
                 request_id,
                 update["revision"],
                 update["updates"],
+                reviewer_id=claims.get("sub"),
             )
 
             return response(
@@ -203,6 +204,8 @@ def lambda_handler(event, context):
                     ),
                     "manually_modified": True,
                     "revision": result["revision"],
+                    "category_review": result.get("category_review"),
+                    "sentiment_review": result.get("sentiment_review"),
                 },
             )
 

@@ -65,7 +65,7 @@ def validate_filters(params: dict) -> dict:
 
         needs_review = value == "true"
 
-    return {
+    filters = {
         "category": category,
         "sentiment": sentiment,
         "keyword": keyword,
@@ -74,6 +74,18 @@ def validate_filters(params: dict) -> dict:
         "limit": limit,
         "sort": sort,
     }
+
+    category_reviewed = params.get("category_reviewed")
+
+    if category_reviewed is not None:
+        value = category_reviewed.lower()
+
+        if value not in {"true", "false"}:
+            raise ValueError("Invalid category_reviewed")
+
+        filters["category_reviewed"] = value == "true"
+
+    return filters
 
 
 def validate_update(body: dict) -> dict:
