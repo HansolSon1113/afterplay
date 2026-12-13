@@ -114,6 +114,18 @@ class Games(unittest.TestCase):
         st, k = self.crud("POST", "/games/x/api-key", path_params=gp, resource="/games/{game_id}/api-key")
         self.assertEqual(st, 200); self.assertNotEqual(k["api_key"], g["api_key"])
 
+    def test_06_delete_game(self):
+        g = self.register(); gid = g["game_id"]; gp = {"game_id": gid}
+        st, d = self.crud("DELETE", "/games/x", path_params=gp, resource="/games/{game_id}", groups="user")
+        self.assertEqual(st, 403)
+        st, d = self.crud("DELETE", "/games/x", path_params=gp, resource="/games/{game_id}")
+        self.assertEqual((st, d["deleted"]), (200, True))
+        self.assertEqual(self.crud("GET", "/games")[1]["count"], 0)
+        st, b = self.crud("DELETE", "/games/x", path_params=gp, resource="/games/{game_id}")
+        self.assertEqual((st, b["error"]["code"]), (404, "GAME_NOT_FOUND"))
+        r = load("inference").lambda_handler(game_event(gid, {"request_id": "6f1c2a8e-3b4d-4e5f-8a9b-0c1d2e3f4a5b", "input": "보스전에서 멈춰요"}, g["api_key"]), None)
+        self.assertIn(r["statusCode"], (401, 404))                                 # deleted game's key no longer works
+
     def test_02_registry_errors(self):
         self.assertEqual(self.crud("POST", "/games", {"name": "  "})[0], 400)
         self.assertEqual(self.crud("POST", "/games", {"name": "a", "api_key": "x"})[0], 400)

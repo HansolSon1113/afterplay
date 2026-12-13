@@ -31,6 +31,7 @@ from game_repository import (
     get_game,
     list_games,
     update_game,
+    delete_game,
     rotate_api_key,
     GameNotFound,
 )
@@ -56,7 +57,7 @@ def response(status_code, body):
                 "Content-Type,Authorization"
             ),
             "Access-Control-Allow-Methods": (
-                "GET,POST,PATCH,OPTIONS"
+                "GET,POST,PATCH,DELETE,OPTIONS"
             ),
         })
 
@@ -154,6 +155,7 @@ def handle_games(event, method, claims):
     GET   /games                    list games
     GET   /games/{game_id}          game detail
     PATCH /games/{game_id}          name / description / status
+    DELETE /games/{game_id}         remove the game (its key stops working)
     POST  /games/{game_id}/api-key  rotate the key (returns api_key once)
     """
     raw_game_id = (
@@ -190,6 +192,13 @@ def handle_games(event, method, claims):
                 validate_game_update(parse_body(event)),
             ),
         )
+
+    if (
+        method == "DELETE"
+        and game_id
+        and not resource.rstrip("/").endswith("/api-key")
+    ):
+        return response(200, delete_game(game_id))
 
     if (
         method == "POST"

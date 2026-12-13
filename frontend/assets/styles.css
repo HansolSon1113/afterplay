@@ -115,3 +115,68 @@
 /* games screen (Hansol): keep consistent with the flat theme */
 .key-card{border:0 !important;background:#111827;box-shadow:inset 3px 0 #3a63b5}
 .game-select option{background:#111827;color:#d6dded}
+
+/* ===== cleanup (12/13): calmer top bar, styled dropdowns, consistent control sizes ===== */
+/* top bar: game picker on the left, account on the right */
+.topbar{height:64px;padding:0 28px}
+.topbar-game{display:flex;align-items:center;gap:10px}
+.topbar-label{font-size:12px;color:#6d7b95;font-weight:650}
+.top-right{gap:10px}
+.top-user{font-size:12px;color:#8d9bb8;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right .btn.small{height:34px;padding:0 14px;font-size:12px}
+.top-right .btn svg{width:15px;height:15px}
+
+/* one control height everywhere */
+.field,.dd-field .dd-btn{height:42px;padding:0 14px;font-size:13px;border-radius:10px}
+textarea.field{height:205px;padding:12px 14px}
+.filters .btn{height:42px}
+
+/* dropdown */
+.dd{position:relative;min-width:0}
+.dd>select{display:none}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;text-align:left;cursor:pointer;transition:background .15s}
+.dd-btn .dd-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn svg{flex-shrink:0;color:#6d7b95;transition:transform .18s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-field .dd-btn{background:#0b111d;color:#d6dded}
+.dd-field .dd-btn:hover{background:#0f1726}
+.dd-field.open .dd-btn,.dd-field .dd-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #3a63b560}
+.dd-plain .dd-btn{height:36px;min-width:180px;max-width:280px;padding:0 12px 0 14px;border-radius:10px;background:#111827;color:#d6dded;font-size:13px;font-weight:650}
+.dd-plain .dd-btn:hover{background:#18233a}
+.dd-list{display:none;position:absolute;z-index:50;top:calc(100% + 6px);left:0;min-width:100%;max-height:280px;overflow-y:auto;margin:0;padding:5px;list-style:none;background:#151e30;border-radius:11px;box-shadow:0 12px 32px #000a,0 0 0 1px #222d44}
+.dd.open .dd-list{display:block}
+.dd-list li{padding:9px 12px 9px 30px;border-radius:7px;font-size:13px;color:#b7c2d9;cursor:pointer;white-space:nowrap;position:relative;outline:none}
+.dd-list li:hover,.dd-list li:focus{background:#1e2a42;color:#eef3ff}
+.dd-list li[aria-selected="true"]{color:#9cc0ff;font-weight:650}
+.dd-list li[aria-selected="true"]::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#4f7fdc}
+
+/* settings: labels and hints spaced evenly */
+.settings-form{gap:18px}
+.settings-form label{margin-bottom:8px}
+.settings-form .hint{margin:8px 0 0}
+
+/* games: how-to-send as aligned rows instead of wrapped inline code */
+.howto{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 10px;margin:14px 0 12px;font-size:12px;color:#9aa7bf;line-height:2}
+.howto dt{color:#6d7b95;font-weight:650;line-height:26px}
+.howto dd{margin:0;min-width:0}
+.howto .method{display:inline-block;font-size:11px;font-weight:750;color:#8fb3f0;margin-bottom:6px}
+.howto .code-block{margin:0;padding:10px 12px}
+.howto code,.hint code{padding:2px 6px;font-size:11.5px}
+.games-grid{grid-template-columns:minmax(300px,400px) 1fr}
+.games-grid .section-title{font-size:15px}
+
+@media(max-width:800px){.topbar{padding:0 14px}.dd-plain .dd-btn{min-width:140px}.top-user{display:none}}
+
+/* games page: both columns same height, plain text how-to (no boxes) */
+.games-grid{align-items:stretch}
+.games-grid>.card{display:flex;flex-direction:column}
+.games-list>.empty-state,.games-list>.loading-inline{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.games-list>.empty-state br{display:none}
+.howto{line-height:1.8}
+.howto dt{line-height:1.8}
+.howto .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#bcd0f5;overflow-wrap:anywhere}
+
+/* keyword pills: same size regardless of text length (long words are cut with … and shown in full on hover) */
+.key-pills{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+.keyword.key-pill{display:inline-block;width:60px;padding:3px 6px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.45}
+.feedback-table .key-pills{flex-wrap:nowrap}

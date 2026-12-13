@@ -186,3 +186,29 @@ def rotate_api_key(game_id: str) -> dict:
         **game,
         "api_key": api_key,
     }
+
+
+def delete_game(game_id: str) -> dict:
+    """Remove a game from the registry. Its key stops working at once.
+
+    Feedback already received under this game_id stays in the feedback table.
+    """
+    try:
+        table.delete_item(
+            Key={"game_id": game_id},
+            ConditionExpression="attribute_exists(game_id)",
+        )
+
+    except ClientError as exc:
+        if (
+            exc.response["Error"]["Code"]
+            == "ConditionalCheckFailedException"
+        ):
+            raise GameNotFound() from exc
+
+        raise
+
+    return {
+        "game_id": game_id,
+        "deleted": True,
+    }
