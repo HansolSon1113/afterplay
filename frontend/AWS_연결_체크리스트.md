@@ -10,6 +10,9 @@
 | `GET {CRUD API}/feedback?limit=100[&cursor=...]` | - | `Authorization` |
 | `GET {CRUD API}/feedback/{id}` | - | `Authorization` |
 | `PATCH {CRUD API}/feedback/{id}` | `{"category","needs_review","revision"}` | `Authorization`, `Content-Type` |
+| `GET {CRUD API}/feedback?game_id=...` | 상단 게임 선택 시 | `Authorization` |
+| `GET/POST {CRUD API}/games`, `PATCH /games/{id}`, `POST /games/{id}/api-key` | '게임 연동' 화면 | `Authorization`, `Content-Type` |
+| `POST {분석API}/feedback/analyze` + `"game_id"` | 게임 선택 상태에서 분석 | `Authorization` |
 
 - **`Authorization`에는 Cognito ID 토큰을 `Bearer ` 없이 그대로** 보낸다. (User Pool authorizer 기준. 만약 401이 계속 나면 한솔이가 Authorizer의 Token Source를 확인)
 - 오류 응답은 Lambda 형식 `{"error":{"code","message","retryable"}}`을 읽어서 `[CODE] message (HTTP 4xx)` 로 화면에 표시한다.
@@ -32,6 +35,9 @@
      - CRUD Lambda + Cognito Authorizer: `POST,GET /games`, `GET,PATCH /games/{game_id}`, `POST /games/{game_id}/api-key`
      - 분석 Lambda + **Authorization NONE**(Lambda가 `X-Game-Key`로 검사): `POST /games/{game_id}/feedback`. 이 메서드에 **스로틀링** 설정.
    - 각 새 경로의 `OPTIONS`와 CORS 허용 헤더에 `X-Game-Key` 추가 (브라우저에서 부를 때만 필요).
+   - **DynamoDB Streams 트리거 필터**에 게임 ID도 넣기: `"project_id": {"S": ["AFTERPLAY", {"prefix": "game_"}]}`. `AFTERPLAY`만 있으면 게임 제보가 `submitted`에서 멈춘다.
+   - (12/13 배포 완료: 테이블·IAM·경로 5개·스로틀링 5 rps/burst 10·스트림 필터, 추론 이미지 `f6b58851e783-10`)
+   - (12/13) 추론 Lambda는 `afterplay-inference` 하나로 정리: 예전 `afterplay-inference`는 삭제, `afterplay-inference-cpu` 설정(4096MB·225초·`afterplay-inference-role`)으로 같은 이름을 새로 만들고 스트림 트리거와 API 경로 2개를 옮긴 뒤 cpu 함수 삭제. 새로 만든 함수는 첫 분석이 모델 파일을 처음 읽느라 2~3분 걸린다.
 
 ## 프론트에서 설정하는 곳 (왼쪽 메뉴 '설정')
 - 실행 모드 `LIVE`, 분석 API 주소(스테이지 포함, 끝 `/` 없이), CRUD API 주소(같으면 비워둠)
