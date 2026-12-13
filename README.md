@@ -6,6 +6,7 @@
 - 서비스 주소: https://d9187wwfn0p8v.cloudfront.net (관리 기능은 Cognito 로그인 필요)
 - 리전: `ap-northeast-2` (서울)
 - 발표 자료: [`presentation/afterplay_final.html`](presentation/afterplay_final.html) (브라우저로 열기)
+- 제출 자료: [`docs/제출/`](docs/제출) — 시스템 구성도, AI 품질 평가 결과, 팀원별 수행 실적
 
 ---
 
@@ -246,6 +247,7 @@ python eval/eval_validation.py --lambda afterplay-inference --data test4_44.json
 
 ## 관련 문서
 
+- 제출 자료: [시스템 구성도](docs/제출/시스템_구성도.md) ([이미지](docs/제출/시스템_구성도.png)) · [AI 품질 평가 결과](docs/제출/AI_품질평가_결과.md) · [팀원별 수행 실적](docs/제출/팀원별_수행실적.md)
 - [게임 연동 가이드](docs/게임_연동_가이드.md)
 - [E5 교체 안내](docs/E5_교체_안내.md)
 - [AWS 연결 체크리스트](frontend/AWS_연결_체크리스트.md)
